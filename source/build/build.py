@@ -53,6 +53,8 @@ A = [
   "\u201cTwo copies? Not anymore.\u201d Nine shots, plus 15-second and 6-second cutdowns.", "commercial.md", None, None, None, "herobare"),
  ("brandvideo", "Brand video: repo to article", "video", "warm", "Social, Product Hunt", "Everyone",
   "A Markdown file and manifest, the article they become, and the edit that travels back as a PR.", "brandvideo.md", None, None, None, "hero"),
+ ("scripts", "Brand video scripts: live action", "video", "warm", "YouTube, social, Product Hunt", "Everyone",
+  "Two funny 72-second scripts with real actors: The Ashes of Docs (London vs Sydney) and Out of Sync (Paris), plus a Word download.", "scripts.md", "/downloads/Document360-Lotus-Brand-Video-Scripts.docx", "Download the Word scripts", None, "scripts_thumb"),
  ("paid", "Paid social: 20 ads", "social", "warm", "LinkedIn, Facebook, X", "Docs teams and builders",
   "Twenty descriptions, twenty matching banners (1200 × 628) ready for the paid team, and which to test where.", "paid.md", None, None, None, "ad06"),
  ("influencers", "Influencer program (25 creators)", "influencers", "warm", "Creators\u2019 channels", "Their audiences",
