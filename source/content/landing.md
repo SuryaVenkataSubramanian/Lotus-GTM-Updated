@@ -9,7 +9,7 @@ The full page is designed on its own canvas in the Lotus design language (Inter,
 | Section | Headline | Copy |
 | --- | --- | --- |
 | Top bar | Document360 wordmark · Lotus | How it works · For teams · FAQ · Join the waitlist |
-| Hero | **Docs as code, synced both ways** | Eyebrow: Document360 Lotus · Beta · Docs as code. Subline: Your docs in GitHub. Your team in Document360. Always in sync. |
+| Hero | **Docs as code, synced both ways** | Eyebrow: Document360 Lotus · Beta · Docs as code. Subline: Developers write documentation in GitHub. Writers and Product Managers work in Document360. Changes are automatically synced across both platforms, eliminating conflicting copies. |
 | Hero form | Join the waitlist | *Be among the first to experience it. Early access spots are limited.* Chips: Two-way GitHub sync · Any branch, any folder · No GitHub account for writers · Pull requests in the editor · Conflicts resolved in the browser |
 | Hero visual | Document360 ⟷ Lotus ⟷ GitHub | Categories card, the Lotus mascot, the `acme/docs` repo and PR #122 Merged; one line each side with arrowheads at both ends |
 | The problem | Most teams keep two copies of every doc | Without Lotus: two sources of truth. With Lotus: one source of truth, two ways to edit it. |
