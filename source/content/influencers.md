@@ -202,4 +202,4 @@ Creators should rewrite these in their own voice after trying Lotus. Replace `[l
 
 > **LinkedIn:** A week after the Document360 Lotus launch, here's my summary: two-way GitHub sync, writers without GitHub accounts, one-commit publishing, conflicts anyone can resolve, and agent-ready setup. It's in Beta and GitHub-only for now, so watch this space. [link] (in partnership with Document360)
 >
-> **X:** Document360 Lotus in one line: docs as code, synced both ways, and nobody on your team left out. In Beta, GitHub-only for now. [link] #ad
+> **X:** Document360 Lotus in one line: docs as code, with GitHub and Document360 synced both ways, and nobody on your team left out. In Beta, GitHub-only for now. [link] #ad

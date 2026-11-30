@@ -10,7 +10,7 @@ Finish launch day #1 in Knowledge base software on Product Hunt and in the overa
 | --- | --- |
 | Category | Docs as code with two-way GitHub sync |
 | One-liner | Your docs in GitHub. Your team in Document360. Always in sync. |
-| Product Hunt tagline | Docs as code, synced both ways with GitHub |
+| Product Hunt tagline | Docs as code. GitHub and Document360, synced both ways |
 | Core promise | One source of truth, edited by everyone, in the tool they already use |
 | Enemy | Two copies of every doc: Markdown in the repo, a pasted copy in the knowledge base, drifting apart |
 | Differentiators | Writers need no GitHub account · one Publish, one commit · conflicts resolved side by side · agent-ready setup · a full knowledge base around the repo |

@@ -23,12 +23,12 @@ A fast 45-second spot built on one tension: developers live in GitHub, everyone 
 | 6 | 0:24–0:30 | Both windows pulse in sync; mascot in the middle | "Same docs. Both ways. Always." | Synced both ways |
 | 7 | 0:30–0:36 | Review conflicts: cursor clicks Keep both, Mark as resolved | "Conflicts? Pick a side, or keep both." | Conflicts, resolved in the browser |
 | 8 | 0:36–0:40 | Merge & publish click; Published badge | "Merge, and it's live." | Merge & publish |
-| 9 | 0:40–0:45 | End card: mascot, hero visual, URL | "Docs as code, synced both ways. Document360 Lotus." | Join the waitlist · [URL] |
+| 9 | 0:40–0:45 | End card: mascot, hero visual, URL | "Docs as code. GitHub and Document360, synced both ways. Document360 Lotus." | Join the waitlist · [URL] |
 
 ## Cutdowns and notes
 
 - **15-sec cut:** shots 1, 3, 4, 5, 9. VO: "Your docs live in GitHub and in your help center. Lotus keeps them in sync, both ways. Document360 Lotus."
-- **6-sec bumper:** shot 6 into the end card. Text only: "Docs as code, synced both ways."
+- **6-sec bumper:** shot 6 into the end card. Text only: "Docs as code. GitHub and Document360, synced both ways."
 - Works on mute: every beat has on-screen text.
 - Sound: a soft "whoosh" each direction of sync, a single satisfying click on Merge & publish.
 - Deliver 16:9, 1:1 and 9:16 with key text in the center safe area.

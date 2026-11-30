@@ -163,12 +163,12 @@ def sync_pill(dark=True, size=1.0):
 def hero_banner(out, eyebrow, line1, line2, sub):
     page = f"""<!doctype html><html><head><meta charset="utf-8">{FONTS}<style>{BASE_CSS}
 .b{{position:relative;width:620px;height:350px;overflow:hidden;background:#0d0d12;color:#fff}}
-.txt{{position:absolute;left:36px;top:38px;width:345px;z-index:3}}
+.txt{{position:absolute;left:36px;top:34px;width:370px;z-index:3}}
 .eb{{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 7px;border-radius:999px;background:rgba(255,255,255,.08);
   border:1px solid rgba(255,255,255,.16);font-size:11.5px;font-weight:600;letter-spacing:.2px}}
 .eb img{{width:20px;height:20px}}
-h1{{margin:18px 0 0;font-size:35px;line-height:1.05;letter-spacing:-1px;font-weight:700}}
-p{{margin:14px 0 0;font-size:14.5px;line-height:1.45;color:#c9c6d6;width:320px}}
+h1{{margin:16px 0 0;font-size:28px;line-height:1.1;letter-spacing:-.9px;font-weight:700}}
+p{{margin:12px 0 0;font-size:14px;line-height:1.45;color:#c9c6d6;width:330px}}
 .m{{position:absolute;right:18px;top:40px;width:250px;z-index:2;filter:drop-shadow(0 25px 40px rgba(115,0,214,.55))}}
 .ring{{position:absolute;right:-6px;top:22px;width:300px;height:300px;border-radius:50%;border:1px solid rgba(255,255,255,.08);z-index:1}}
 .ring.r2{{right:-46px;top:-18px;width:380px;height:380px;border-color:rgba(255,255,255,.05)}}
@@ -181,7 +181,7 @@ p{{margin:14px 0 0;font-size:14.5px;line-height:1.45;color:#c9c6d6;width:320px}}
 <div class="dots"></div><div class="ring"></div><div class="ring r2"></div>
 <img class="m" src="{furl(MASCOT)}" alt="">
 <div class="txt"><span class="eb"><img src="{furl(MASCOT)}">{html.escape(eyebrow)}</span>
-<h1>{html.escape(line1)}<br><span class="grad-t">{html.escape(line2)}</span></h1><p>{html.escape(sub)}</p></div>
+<h1>{html.escape(line1)}<br><span class="grad-t">{html.escape(line2).replace("|", "<br>")}</span></h1><p>{html.escape(sub)}</p></div>
 <div class="sp">{sync_pill(True, .72)}</div><div class="beam"></div>
 </div></body></html>"""
     shot(page, out, 620, 350, scale=2, name="hero-" + os.path.basename(out)[:-4])
@@ -284,7 +284,7 @@ u+#body a{{color:inherit;text-decoration:none}}
 <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="620" class="container" style="width:620px;max-width:620px;">
 <tr>
 <td align="left" valign="middle" style="padding:6px 4px 16px 4px;"><a href="{cta('logo')}" target="_blank"><img src="{lock}" width="200" alt="Document360 Lotus" style="display:block;width:200px;max-width:200px;height:auto;border:0;"></a></td>
-<td align="right" valign="middle" class="tagline" style="padding:6px 4px 16px 4px;{F}font-size:14px;font-weight:700;font-style:italic;color:#7300d6;">{esc(c['tagline'])}</td>
+<td align="right" valign="middle" class="tagline" style="padding:6px 4px 16px 4px;{F}font-size:12.5px;font-weight:700;font-style:italic;color:#7300d6;">{esc(c['tagline'])}</td>
 </tr>
 </table>
 
@@ -370,76 +370,76 @@ u+#body a{{color:inherit;text-decoration:none}}
 
 CUSTOMERS = dict(
     file="lotus-newsletter-existing-customers.html", utm="customers",
-    subject="Your docs in GitHub. Your team in Document360. Finally in sync.",
-    preheader="Two copies of every doc, or one doc synced both ways. Document360 Lotus is opening to customers first.",
-    tagline="Docs as code. Synced both ways.",
-    hero="hero-customers.png", hero_alt="Document360 Lotus: docs as code, synced both ways between GitHub and Document360.",
+    subject="Docs as code: GitHub and Document360, synced both ways",
+    preheader="End the manual work of keeping two copies of your documentation aligned. Early access opens to customers first.",
+    tagline="Docs as code. GitHub and Document360, synced both ways.",
+    hero="hero-customers.png", hero_alt="Document360 Lotus. Docs as code: GitHub and Document360, synced both ways.",
     story=[
-        "Picture one help article living in two places.",
-        "On Monday, a developer updates <strong style=\"color:#0d0d12;\">quick-start.md</strong> in GitHub. On Tuesday, a writer fixes a step in Document360. By Wednesday, nobody is sure which version is right, and someone pastes one over the other.",
+        "Most documentation teams maintain two versions of the truth.",
+        "Developers update Markdown in GitHub. Writers update articles in Document360. Someone reconciles the two by hand, and with every release the copies drift further apart, until customers are reading steps that no longer match the product.",
     ],
-    quote="Now picture one doc. Developers commit in GitHub, writers edit in Document360, and every change lands on both sides.",
-    after=["Your content doesn't change. Where it lives does. That's what <strong style=\"color:#0d0d12;\">Document360 Lotus</strong> does: a new docs-as-code project type that connects a GitHub repo and branch to Document360 and keeps them in sync, both ways."],
-    table_h="Copying docs across, versus syncing them both ways",
-    table_intro="Both start with docs in a repo. They end in very different places.",
-    col_a="Two copies today", col_b="With Document360 Lotus",
+    quote="Document360 Lotus removes the second copy. Developers commit in GitHub, writers edit in Document360, and every change is synced both ways.",
+    after=["<strong style=\"color:#0d0d12;\">Docs as code. GitHub and Document360, synced both ways.</strong> Document360 Lotus is a new project type that connects a GitHub repository and branch to your knowledge base, so engineering and documentation work from a single source of truth."],
+    table_h="Two disconnected copies, versus one source of truth",
+    table_intro="The same documentation, managed two ways. The difference shows up in every release.",
+    col_a="Today: two copies", col_b="With Document360 Lotus",
     table=[
-        ("Where the docs live", "A repo, plus a pasted copy", "One GitHub repo, synced with Document360"),
-        ("A developer commits", "Someone copies it across", "It shows up in Document360"),
-        ("A writer edits", "The repo falls behind", "It travels back to GitHub as a commit"),
-        ("Both edit one article", "The last paste wins", "Lotus flags it; you choose what to keep"),
-        ("Who needs GitHub", "Everyone who touches docs", "Only developers; writers stay in Document360"),
+        ("Source of truth", "Split between a repository and a help center", "One GitHub repository, synced with Document360"),
+        ("Developer updates", "Copied across by hand", "Reflected in Document360 automatically"),
+        ("Writer updates", "Never reach the repository", "Committed back to GitHub"),
+        ("Concurrent edits", "The latest change overwrites the other", "Flagged for review, both versions side by side"),
+        ("GitHub access", "Needed by everyone who edits docs", "Needed only by developers"),
     ],
     product="product-customers.png", product_alt="The Review conflicts screen in Document360 Lotus",
-    product_cap="Review conflicts: keep GitHub's version, keep yours, or keep both.",
-    things_h="Built for the way your team already works",
+    product_cap="Review conflicts: compare both versions and choose what to keep.",
+    things_h="Designed for documentation and engineering teams",
     things=[
-        ("&#128256;", "Any repo, any branch", "Connect a GitHub repo and branch when you create a Lotus project. Docs in a subfolder are fine."),
-        ("&#129302;", "Your coding agent does the setup", "No <strong>d360.json</strong> yet? Paste our prompt into Claude Code, Cursor or Copilot and it writes the file for you."),
-        ("&#9989;", "Conflicts, resolved like a document", "When GitHub and Document360 change the same article, you see both versions side by side. No merge markers."),
+        ("&#128256;", "Connect any repository and branch", "Link a GitHub repository and branch when you create a Lotus project, including documentation stored in a subfolder."),
+        ("&#129302;", "Setup handled by your coding agent", "If the repository has no <strong>d360.json</strong>, paste the provided prompt into Claude Code, Cursor or Copilot and it generates the file."),
+        ("&#9989;", "Conflicts resolved with full context", "When the same article changes in both places, review each version side by side and keep either, or both."),
     ],
     cta_eb="Early access for customers",
-    cta_h="Knowledge base and GitHub, finally in sync.",
-    cta_p="Lotus is a new project type, so your current projects stay exactly as they are. Join the waitlist and we'll reach out when your spot is ready.",
+    cta_h="GitHub and Document360, synced both ways.",
+    cta_p="Lotus is a new project type, so your existing projects remain unchanged. Join the waitlist and we will notify you when your early access is ready.",
     cta_btn="Join the waitlist",
-    cta_note="Be among the first customers to experience it. Early access spots are limited.",
+    cta_note="Early access is limited and offered to existing customers first.",
 )
 
 LEADS = dict(
     file="lotus-newsletter-trial-demo-leads.html", utm="leads",
-    subject="You looked at Document360. Here's what's new: docs as code.",
-    preheader="Keep your docs in GitHub and give your whole team a real editor. Document360 Lotus syncs both ways.",
-    tagline="Docs as code. Synced both ways.",
-    hero="hero-leads.png", hero_alt="Document360 Lotus: keep your docs in GitHub and edit them in Document360.",
+    subject="Docs as code: GitHub and Document360, synced both ways",
+    preheader="Developers keep working in GitHub. Writers and product managers work in Document360. Every change stays aligned.",
+    tagline="Docs as code. GitHub and Document360, synced both ways.",
+    hero="hero-leads.png", hero_alt="Document360 Lotus. Docs as code: GitHub and Document360, synced both ways.",
     story=[
-        "When you first looked at Document360, you may have hit the same fork in the road many teams do.",
-        "Keep the docs in GitHub, where developers already work. Or move them into a knowledge base, where writers and product managers can actually edit them. Pick one, and half the team gets left behind.",
+        "For many teams evaluating a knowledge base, documentation stored in GitHub is the deciding factor.",
+        "Moving it means asking developers to leave the workflow they rely on. Keeping it there means writers and product managers depend on Git for even small updates. Either way, documentation slows down and accuracy suffers.",
     ],
-    quote="Now you don't have to pick. Your docs stay in GitHub, your team edits in Document360, and every change syncs both ways.",
-    after=["That's <strong style=\"color:#0d0d12;\">Document360 Lotus</strong>: docs as code, with two-way GitHub sync built into Document360. It's in Beta, and early access is opening to a small group."],
-    table_h="Docs in a repo alone, versus docs synced with Document360",
-    table_intro="Same Markdown, same repo. A very different week for the people who write it.",
-    col_a="Repo-only docs", col_b="With Document360 Lotus",
+    quote="Document360 Lotus removes that trade-off. Your documentation stays in GitHub, your whole team edits in Document360, and every change is synced both ways.",
+    after=["<strong style=\"color:#0d0d12;\">Docs as code. GitHub and Document360, synced both ways.</strong> Document360 Lotus is now in Beta, and early access is opening to a limited group of teams."],
+    table_h="Repository-only docs, versus docs synced with Document360",
+    table_intro="The same Markdown in the same repository, with a far better workflow for the people who maintain it.",
+    col_a="Repository-only docs", col_b="With Document360 Lotus",
     table=[
-        ("Who can edit", "Anyone comfortable with Git", "Developers in GitHub, writers and PMs in Document360"),
-        ("Reviewing changes", "Pull requests only", "Pull requests, plus a full change list before publishing"),
-        ("Publishing", "Build and deploy a docs site", "Merge & publish from Document360"),
-        ("Same doc edited twice", "Merge markers in Markdown", "Both versions side by side; keep either, or both"),
-        ("What readers get", "Static pages", "A Document360 knowledge base"),
+        ("Who can contribute", "Team members comfortable with Git", "Developers in GitHub; writers and PMs in Document360"),
+        ("Review", "Pull requests only", "Pull requests, plus a full change list before publishing"),
+        ("Publishing", "A separate build and deployment", "Merge & publish from Document360"),
+        ("Concurrent edits", "Merge conflicts in raw Markdown", "Both versions side by side, resolved in the editor"),
+        ("Reader experience", "A static documentation site", "A complete Document360 knowledge base"),
     ],
     product="product-leads.png", product_alt="A synced article in the Document360 Lotus editor",
-    product_cap="Writers edit in Document360. Lotus commits the change to GitHub.",
-    things_h="Docs as code that the whole team can use",
+    product_cap="Writers edit in Document360. Lotus commits each change to GitHub.",
+    things_h="Docs as code, built for the whole team",
     things=[
-        ("&#9889;", "Set up in minutes", "Connect any GitHub repo and branch. If the repo has no <strong>d360.json</strong>, your coding agent writes it from one prompt."),
-        ("&#9997;&#65039;", "Writers don't need a GitHub account", "Writers and PMs edit in Document360. Each publish lands in GitHub as one reviewed commit."),
+        ("&#9889;", "Fast, guided setup", "Connect any GitHub repository and branch. If a <strong>d360.json</strong> file is needed, your coding agent generates it from a single prompt."),
+        ("&#9997;&#65039;", "No Git required for writers", "Writers and product managers edit in Document360. Each publish is recorded in GitHub as a single reviewed commit."),
         ("&#128257;", "Pull requests, built in", "Work on a branch, open a pull request, then merge and publish without leaving Document360."),
     ],
     cta_eb="Early access is opening",
-    cta_h="Your docs in GitHub. Your team in Document360.",
-    cta_p="Join the waitlist and we'll let you know as soon as your Lotus project is ready to create.",
+    cta_h="GitHub and Document360, synced both ways.",
+    cta_p="Join the waitlist and we will notify you as soon as you can create your first Lotus project.",
     cta_btn="Join the waitlist",
-    cta_note="Be among the first to experience it. Early access spots are limited.",
+    cta_note="Early access is limited.",
 )
 
 
@@ -479,21 +479,23 @@ def ad(out, a):
                   f'<div class="chip" style="position:absolute;right:60px;top:92px;padding:11px 18px;background:#fff;color:#0d0d12;font-size:16px;'
                   f'box-shadow:0 18px 36px -12px rgba(20,0,60,.45)"><b style="width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#7300d6,#f0469a);'
                   f'color:#fff;display:inline-grid;place-items:center;font-size:12px">&#10003;</b>{html.escape(a.get("chip", "quick-start.md synced"))}</div>')
+    core_c = "#f6ecff" if style == "grad" else "#d9b8ff" if style == "dark" else "#7300d6"
     btn = ("background:#fff;color:#5b16d6" if style == "grad" else "background:linear-gradient(92deg,#7300d6,#c026d3 60%,#f0469a);color:#fff")
     tag_bg = "rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff" if dark else "#f3e8ff;border:1px solid #e6d5fb;color:#7300d6"
     page = f"""<!doctype html><html><head><meta charset="utf-8">{FONTS}<style>{BASE_CSS}
 .ad{{position:relative;width:1200px;height:628px;overflow:hidden;{bg[0]};color:{ink}}}
 .l{{position:absolute;left:64px;top:52px;height:46px;z-index:5}}
-.tx{{position:absolute;left:64px;top:150px;width:{560 if a.get("shot") else 620}px;z-index:5}}
+.tx{{position:absolute;left:64px;top:132px;width:{560 if a.get("shot") else 620}px;z-index:5}}
 .tag{{display:inline-block;padding:8px 15px;border-radius:999px;font-size:14px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;background:{tag_bg}}}
-h1{{margin:22px 0 0;font-size:{a.get("size", 52 if a.get("shot") else 60)}px;line-height:1.04;letter-spacing:-2px;font-weight:700}}
+.core{{display:block;margin-top:18px;font-size:19px;font-weight:600;letter-spacing:-.2px;color:{core_c}}}
+h1{{margin:10px 0 0;font-size:{a.get("size", 50 if a.get("shot") else 58)}px;line-height:1.04;letter-spacing:-2px;font-weight:700}}
 p{{margin:20px 0 0;font-size:23px;line-height:1.4;color:{sub};max-width:540px}}
 .cta{{display:inline-flex;align-items:center;gap:10px;margin-top:30px;padding:17px 30px;border-radius:999px;font-size:21px;font-weight:700;{btn};
   box-shadow:0 18px 34px -14px rgba(80,0,160,.6)}}
 .beta{{margin-left:16px;font-size:16px;font-weight:600;color:{sub}}}
 </style></head><body><div class="ad">{bg[1]}{visual}
 <img class="l" src="{furl(lock)}">
-<div class="tx"><span class="tag">{html.escape(a["tag"])}</span><h1>{hl}</h1><p>{html.escape(a["sub"])}</p>
+<div class="tx"><span class="tag">{html.escape(a["tag"])}</span><span class="core">Docs as code. GitHub and Document360, synced both ways.</span><h1>{hl}</h1><p>{html.escape(a["sub"])}</p>
 <span class="cta">Join the waitlist &rarr;</span><span class="beta">Beta &middot; early access</span></div>
 </div></body></html>"""
     shot(page, out, 1200, 628, scale=1, name="ad-" + os.path.basename(out)[:-4])
@@ -502,32 +504,32 @@ p{{margin:20px 0 0;font-size:23px;line-height:1.4;color:{sub};max-width:540px}}
 T_C = "For GitHub extension customers"
 T_W = "For technical writers and PMs"
 ADS_C = [
-    dict(id="c1", style="dark", tag=T_C, h="Your GitHub sync|~now goes both ways", sub="Edits in Document360 travel back to your repo as commits.", shot="gitsync_c.jpg",
-         d="Already syncing GitHub into Document360? With Document360 Lotus, edits travel back to your repo too."),
-    dict(id="c2", style="light", tag=T_C, h="Same doc, edited twice?|~You decide.", sub="Keep GitHub's version, yours, or both, side by side.", shot="conflicts_c.jpg",
-         d="When GitHub and Document360 change the same article, Lotus shows both. Keep either, or both."),
-    dict(id="c3", style="grad", tag=T_C, h="One-way sync|was step one", sub="Document360 Lotus keeps GitHub and Document360 in sync, both ways.", chip="Edit synced to GitHub",
-         d="One-way GitHub sync was step one. Document360 Lotus syncs your repo and knowledge base both ways."),
-    dict(id="c4", style="dark", tag=T_C, h="Merge the PR.|~It's live.", sub="Branches, pull requests and Merge & publish, right inside Document360.", shot="prmenu_c.jpg",
-         d="Branch, open a pull request, then merge and publish without leaving Document360. Try Lotus early."),
-    dict(id="c5", style="light", tag=T_C, h="Your coding agent|~does the setup", sub="Paste one prompt. It writes d360.json for your repo.", shot="agent_c.jpg",
-         d="No d360.json yet? Paste our prompt into Claude Code, Cursor or Copilot. It writes the file for you."),
-    dict(id="c6", style="grad", tag=T_C, h="Early access is|opening to customers", sub="Start a Document360 Lotus project. Your current projects stay as they are.", chip="Spots are limited", size=56,
-         d="Document360 Lotus early access opens to customers first. Start a new Lotus project. Spots are limited."),
+    dict(id="c1", style="dark", tag=T_C, h="Your GitHub sync,|~now in both directions", sub="Edits made in Document360 are committed back to your repository.", shot="gitsync_c.jpg",
+         d="Using one-way GitHub sync today? Document360 Lotus commits edits made in Document360 back to GitHub."),
+    dict(id="c2", style="light", tag=T_C, h="Concurrent edits,|~resolved with clarity", sub="Review both versions side by side and keep the right one, or both.", shot="conflicts_c.jpg",
+         d="When an article changes in GitHub and Document360, Lotus shows both versions so you choose."),
+    dict(id="c3", style="grad", tag=T_C, h="End one-way|documentation drift", sub="Updates made in Document360 no longer stop short of your repository.", chip="Edit committed to GitHub",
+         d="One-way sync leaves your repository behind. Document360 Lotus keeps GitHub and Document360 aligned."),
+    dict(id="c4", style="dark", tag=T_C, h="Review, merge|~and publish", sub="Branches and pull requests, managed directly in Document360.", shot="prmenu_c.jpg",
+         d="Branch, open a pull request, then merge and publish, all without leaving Document360."),
+    dict(id="c5", style="light", tag=T_C, h="Set up in minutes,|~not sprints", sub="Your coding agent generates the d360.json configuration from one prompt.", shot="agent_c.jpg",
+         d="No d360.json yet? Your coding agent generates it from a single prompt. Setup takes minutes."),
+    dict(id="c6", style="grad", tag=T_C, h="Early access for|Document360 customers", sub="Start a Document360 Lotus project. Existing projects remain unchanged.", chip="Limited availability", size=50,
+         d="Join the waitlist for early access to Document360 Lotus. Existing customers are invited first."),
 ]
 ADS_W = [
-    dict(id="w1", style="grad", tag=T_W, h="Docs as code,|without learning Git", sub="Developers stay in GitHub. You stay in a real editor.", chip="Writer edit committed",
-         d="Your developers keep docs in GitHub. You keep a real editor. Document360 Lotus syncs both ways."),
-    dict(id="w2", style="light", tag=T_W, h="No GitHub account?|~No problem.", sub="Writers edit in Document360. Lotus handles the commits.", shot="synced_c.jpg",
-         d="Writers don't need a GitHub account. Edit in Document360 and Lotus commits the change for you."),
-    dict(id="w3", style="dark", tag=T_W, h="Stop chasing devs|~for doc updates", sub="Every commit in GitHub shows up in Document360, automatically.", shot="syncing_c.jpg",
-         d="Stop chasing developers for doc updates. Every commit in GitHub shows up in Document360."),
-    dict(id="w4", style="light", tag=T_W, h="See every change|~before you publish", sub="A full change list, with Auto Fix for SEO descriptions, tags and related articles.", shot="merge_c.jpg",
-         d="Review every changed article before you publish, with Auto Fix for SEO descriptions and tags."),
-    dict(id="w5", style="dark", tag=T_W, h="Know who changed|~what, and when", sub="Every commit, pull request and merge in one audit log.", shot="audit_c.jpg",
-         d="Every commit, pull request and merge, in one audit log. Docs as code with a clear paper trail."),
-    dict(id="w6", style="grad", tag=T_W, h="One source of truth|for every release", sub="Developers, writers and PMs on the same docs.", chip="Release notes synced",
-         d="Developers commit. Writers edit. PMs ship. One source of truth for every release, synced both ways."),
+    dict(id="w1", style="grad", tag=T_W, h="Docs as code,|without Git overhead", sub="Developers work in GitHub. Writers and PMs work in Document360.", chip="Writer edit committed",
+         d="Docs as code without Git skills. Developers stay in GitHub; your team works in Document360."),
+    dict(id="w2", style="light", tag=T_W, h="Contribute without|~a GitHub account", sub="Edit in Document360. Lotus commits every published change to GitHub.", shot="synced_c.jpg",
+         d="Writers and PMs contribute without a GitHub account. Lotus commits every published change to GitHub."),
+    dict(id="w3", style="dark", tag=T_W, h="Developer updates,|~synced automatically", sub="Every commit in GitHub appears in Document360. No manual copying.", shot="syncing_c.jpg",
+         d="No more copying developer changes by hand. Every GitHub commit appears in Document360 automatically."),
+    dict(id="w4", style="light", tag=T_W, h="Publish with|~complete confidence", sub="Review every changed article, with Auto Fix for SEO descriptions, tags and related articles.", shot="merge_c.jpg",
+         d="Review every changed article before publishing, with Auto Fix for SEO descriptions and tags."),
+    dict(id="w5", style="dark", tag=T_W, h="A complete record|~of every change", sub="Commits, pull requests and merges, tracked in one audit log.", shot="audit_c.jpg",
+         d="Every commit, pull request and merge in one audit log, so you always know who changed what."),
+    dict(id="w6", style="grad", tag=T_W, h="One source of truth|for every release", sub="Developers, writers and product managers aligned on the same documentation.", chip="Release notes synced",
+         d="Keep developers, writers and PMs aligned on the same docs for every release, synced both ways."),
 ]
 
 
@@ -536,9 +538,9 @@ def main():
         return build_ads()
     print("lockups", [lockup(v) for v in ("light", "dark", "white")])
     hero_banner(os.path.join(NLIMG, "hero-customers.png"), "Document360 Lotus \u00b7 Early access for customers",
-                "Docs as code.", "Synced both ways.", "Your repo in GitHub. Your team in Document360. One doc, always in sync.")
+                "Docs as code.", "GitHub and Document360,|synced both ways.", "Developers commit in GitHub. Writers edit in Document360. One source of truth.")
     hero_banner(os.path.join(NLIMG, "hero-leads.png"), "New from Document360 \u00b7 Beta",
-                "Keep docs in GitHub.", "Edit them anywhere.", "Document360 Lotus syncs your repo and your knowledge base, both ways.")
+                "Docs as code.", "GitHub and Document360,|synced both ways.", "Keep documentation in GitHub, with a knowledge base your whole team can edit.")
     product_shot(os.path.join(NLIMG, "product-customers.png"), "conflicts.jpg", "Resolved side by side")
     product_shot(os.path.join(NLIMG, "product-leads.png"), "synced.jpg", "Synced to GitHub")
     for c in (CUSTOMERS, LEADS):

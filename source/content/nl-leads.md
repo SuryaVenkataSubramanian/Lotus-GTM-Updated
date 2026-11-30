@@ -1,27 +1,32 @@
 | Field | Copy |
 | --- | --- |
 | Audience | Free trial and demo request leads from earlier months who didn't buy |
-| Subject line | You looked at Document360. Here's what's new: docs as code. |
-| Alt subject | Keep your docs in GitHub. Give your whole team a real editor. |
-| Preheader | Keep your docs in GitHub and give your whole team a real editor. Document360 Lotus syncs both ways. |
+| Subject line | Docs as code: GitHub and Document360, synced both ways |
+| Alt subject | Keep your docs in GitHub, with a knowledge base your whole team can edit |
+| Preheader | Developers keep working in GitHub. Writers and product managers work in Document360. Every change stays aligned. |
 | CTA | Join the waitlist → https://document360v2.wpengine.com/docs-as-code/ (`utm_content=leads_hero` / `leads_footer`) |
-| Under the button | Be among the first to experience it. Early access spots are limited. |
+| Under the button | Early access is limited. |
+
+## Core message
+
+**Docs as code. GitHub and Document360, synced both ways.** The email names the trade-off these leads faced and shows the outcome: no more choosing between GitHub and a knowledge base.
 
 ## Why this audience
 
-These people tried Document360 or asked for a demo, then stayed with docs in a repo or went elsewhere. For engineering-led teams, the usual blocker was choosing between GitHub and a knowledge base. This email reopens the conversation with the one thing that changed: they no longer have to choose.
+These teams tried Document360 or requested a demo, then kept their docs in a repository or chose another tool. For engineering-led teams, the usual blocker was having to choose between GitHub and a knowledge base. This email reopens the conversation with the one thing that changed: that choice is gone.
 
 ## How the email flows
 
 The same structure as the customer email, in the Lotus waitlist page look.
 
-1. **Header:** the Document360 Lotus logo and "Docs as code. Synced both ways."
-2. **Hero banner:** "Keep docs in GitHub. Edit them anywhere."
-3. **Story:** the fork in the road between GitHub and a knowledge base, then the quote: "Now you don't have to pick."
-4. **The difference, side by side:** "Docs in a repo alone, versus docs synced with Document360", five rows from who can edit to what readers get.
-5. **Product shot:** a synced article in the Lotus editor.
-6. **Three things worth knowing:** set up in minutes; writers don't need a GitHub account; pull requests built in.
-7. **Early access band:** "Your docs in GitHub. Your team in Document360." and the Join the waitlist button.
-8. **Footer:** email preference and unsubscribe links.
+1. **Header:** the Document360 Lotus logo and the core message.
+2. **Hero banner:** "Docs as code. GitHub and Document360, synced both ways." with the mascot and sync pill.
+3. **The pain point:** "For many teams evaluating a knowledge base, documentation stored in GitHub is the deciding factor." Moving it disrupts developers; keeping it there makes writers and PMs depend on Git.
+4. **The outcome:** "Document360 Lotus removes that trade-off. Your documentation stays in GitHub, your whole team edits in Document360, and every change is synced both ways."
+5. **The difference, side by side:** "Repository-only docs, versus docs synced with Document360", five rows from who can contribute to reader experience.
+6. **Product shot:** a synced article in the Lotus editor.
+7. **Three things worth knowing:** fast, guided setup; no Git required for writers; pull requests built in.
+8. **Early access band:** "GitHub and Document360, synced both ways." and the Join the waitlist button.
+9. **Footer:** email preference and unsubscribe links.
 
-**Before sending:** open the HTML with the button above and import it into Ortto. Its images load from this site; to serve them from Ortto instead, upload `hero-leads.png`, `product-leads.png`, `document360-lotus-lockup.png` and `lotus-mascot-512.png` and swap each image `src`. Suppress anyone who became a customer since their trial or demo. The full email preview is below.
+**Before sending:** open the HTML with the button above and import it into Ortto. Its images load from this site; to serve them from Ortto instead, upload `hero-leads.png`, `product-leads.png`, `document360-lotus-lockup.png` and `lotus-mascot-512.png` and swap each image `src`. Suppress anyone who has become a customer since their trial or demo. The full email preview is below.

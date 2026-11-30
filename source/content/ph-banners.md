@@ -16,7 +16,7 @@ Name files `lotus-ph-gallery-01.png` to `lotus-ph-gallery-08.png` and `lotus-ph-
 
 | # | Headline on the slide | What to show |
 | --- | --- | --- |
-| 1 | Docs as code, synced both ways | The hero: Document360 ⟷ Lotus ⟷ GitHub with the mascot |
+| 1 | Docs as code. GitHub and Document360, synced both ways | The hero: Document360 ⟷ Lotus ⟷ GitHub with the mascot |
 | 2 | Your docs in GitHub. Your team in Document360. | Split view: a GitHub repo on one side, the Document360 editor on the other |
 | 3 | Commit in GitHub. It's in Document360. | A commit and the article updating with the Synced status |
 | 4 | Writers don't need a GitHub account | The Document360 editor with the Publish button |

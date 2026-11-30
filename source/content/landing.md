@@ -26,7 +26,7 @@ The page now leads with the one thing competitors lack: **conflicts shown side b
 
 | Section | Headline | Notes |
 | --- | --- | --- |
-| Hero | **Docs as code, synced both ways** | New subline, reordered chips, conflict-moment visual, "Join the waitlist" opens the form |
+| Hero | **Docs as code. GitHub and Document360, synced both ways** | New subline, reordered chips, conflict-moment visual, "Join the waitlist" opens the form |
 | Trust strip | — | Four trust points on an indigo band |
 | The problem | Most teams keep two copies of every doc | Light band, as recommended, so the dark band is saved for conflicts |
 | Conflicts | When GitHub and Document360 disagree, you decide. | Dark blue band, auto-playing three-step walkthrough with a visual per step |

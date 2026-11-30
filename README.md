@@ -1,6 +1,6 @@
 # Document360 Lotus (Beta): GTM command center
 
-**Docs as code, synced both ways.** Your docs in GitHub. Your team in Document360. Always in sync.
+**Docs as code. GitHub and Document360, synced both ways.** Your docs in GitHub. Your team in Document360. Always in sync.
 
 This repository is the complete go-to-market kit for Document360 Lotus, the docs-as-code product type of Document360 with two-way GitHub sync. All content follows PRD v0.3.17. It includes the GTM command center, the waitlist landing page, both newsletters, the brand assets and every written resource. It is a static site with no build step and deploys on Vercel as is.
 

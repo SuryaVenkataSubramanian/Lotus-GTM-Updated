@@ -41,7 +41,7 @@ Three threads on [p/document360](https://www.producthunt.com/p/document360):
 | When | Post | Link to |
 | --- | --- | --- |
 | Two weeks out | 15-second clip: a commit in GitHub updates Document360, then an edit opens a pull request | Waitlist |
-| One week out | "Docs as code, synced both ways. Launching on Product Hunt next week." with the hero visual | Document360 Product Hunt page (follow) |
+| One week out | "Docs as code. GitHub and Document360, synced both ways. Launching on Product Hunt next week." with the hero visual | Document360 Product Hunt page (follow) |
 | Three days out | Saravana: why we built Lotus, with the conflict-resolution clip | Document360 Product Hunt page (follow) |
 | Day before | "Tomorrow." with the Lotus mascot | Document360 Product Hunt page (follow) |
 

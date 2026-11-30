@@ -41,7 +41,7 @@ Invite eight respected people in documentation to try Document360 Lotus during e
 >
 > I'm [your name], [your role] at Document360. [One sentence on why we value Gideon's view: a talk, post or project of theirs.]
 >
-> Early access to **Document360 Lotus** opens on 14 December. It's docs as code, synced both ways: developers keep writing in GitHub, writers and product managers keep working in Document360, and when both change the same lines, Lotus shows both versions so the team can choose what to keep.
+> Early access to **Document360 Lotus** opens on 14 December. It's docs as code, with GitHub and Document360 synced both ways: developers keep writing in GitHub, writers and product managers keep working in Document360, and when both change the same lines, Lotus shows both versions so the team can choose what to keep.
 >
 > We'd value your honest feedback before we take it further. If you're open to it, we'll set you up with early access and a direct line to our product team. Afterwards, a 20-minute call or a few written notes would be a huge help, critical ones included.
 >
@@ -71,7 +71,7 @@ Invite eight respected people in documentation to try Document360 Lotus during e
 >
 > I'm [your name], [your role] at Document360. [One sentence on why we value Marco's view: a talk, post or project of theirs.]
 >
-> Early access to **Document360 Lotus** opens on 14 December. It's docs as code, synced both ways: developers keep writing in GitHub, writers and product managers keep working in Document360, and when both change the same lines, Lotus shows both versions so the team can choose what to keep.
+> Early access to **Document360 Lotus** opens on 14 December. It's docs as code, with GitHub and Document360 synced both ways: developers keep writing in GitHub, writers and product managers keep working in Document360, and when both change the same lines, Lotus shows both versions so the team can choose what to keep.
 >
 > We'd value your honest feedback before we take it further. If you're open to it, we'll set you up with early access and a direct line to our product team. Afterwards, a 20-minute call or a few written notes would be a huge help, critical ones included.
 >
@@ -101,7 +101,7 @@ Invite eight respected people in documentation to try Document360 Lotus during e
 >
 > I'm [your name], [your role] at Document360. You've built the Technical Writer Forum into one of the most useful places for our field, and your session with Document360 on how writers collaborate with the rest of the team stayed with us.
 >
-> Early access to **Document360 Lotus** opens on 14 December. It's docs as code, synced both ways: developers keep writing in GitHub, writers and product managers keep working in Document360, and when both change the same lines, Lotus shows both versions so the team can choose what to keep.
+> Early access to **Document360 Lotus** opens on 14 December. It's docs as code, with GitHub and Document360 synced both ways: developers keep writing in GitHub, writers and product managers keep working in Document360, and when both change the same lines, Lotus shows both versions so the team can choose what to keep.
 >
 > We'd value your honest feedback before we take it further. If you're open to it, we'll set you up with early access and a direct line to our product team. Afterwards, a 20-minute call or a few written notes would be a huge help, critical ones included.
 >
@@ -131,7 +131,7 @@ Invite eight respected people in documentation to try Document360 Lotus during e
 >
 > I'm [your name], [your role] at Document360. [One sentence on why we value Steeve's view: a talk, post or project of theirs.]
 >
-> Early access to **Document360 Lotus** opens on 14 December. It's docs as code, synced both ways: developers keep writing in GitHub, writers and product managers keep working in Document360, and when both change the same lines, Lotus shows both versions so the team can choose what to keep.
+> Early access to **Document360 Lotus** opens on 14 December. It's docs as code, with GitHub and Document360 synced both ways: developers keep writing in GitHub, writers and product managers keep working in Document360, and when both change the same lines, Lotus shows both versions so the team can choose what to keep.
 >
 > We'd value your honest feedback before we take it further. If you're open to it, we'll set you up with early access and a direct line to our product team. Afterwards, a 20-minute call or a few written notes would be a huge help, critical ones included.
 >
@@ -161,7 +161,7 @@ Invite eight respected people in documentation to try Document360 Lotus during e
 >
 > I'm [your name], [your role] at Document360. [One sentence on why we value Holly's view: a talk, post or project of theirs.]
 >
-> Early access to **Document360 Lotus** opens on 14 December. It's docs as code, synced both ways: developers keep writing in GitHub, writers and product managers keep working in Document360, and when both change the same lines, Lotus shows both versions so the team can choose what to keep.
+> Early access to **Document360 Lotus** opens on 14 December. It's docs as code, with GitHub and Document360 synced both ways: developers keep writing in GitHub, writers and product managers keep working in Document360, and when both change the same lines, Lotus shows both versions so the team can choose what to keep.
 >
 > We'd value your honest feedback before we take it further. If you're open to it, we'll set you up with early access and a direct line to our product team. Afterwards, a 20-minute call or a few written notes would be a huge help, critical ones included.
 >
@@ -191,7 +191,7 @@ Invite eight respected people in documentation to try Document360 Lotus during e
 >
 > I'm [your name], [your role] at Document360. [One sentence on why we value Jennifer's view: a talk, post or project of theirs.]
 >
-> Early access to **Document360 Lotus** opens on 14 December. It's docs as code, synced both ways: developers keep writing in GitHub, writers and product managers keep working in Document360, and when both change the same lines, Lotus shows both versions so the team can choose what to keep.
+> Early access to **Document360 Lotus** opens on 14 December. It's docs as code, with GitHub and Document360 synced both ways: developers keep writing in GitHub, writers and product managers keep working in Document360, and when both change the same lines, Lotus shows both versions so the team can choose what to keep.
 >
 > We'd value your honest feedback before we take it further. If you're open to it, we'll set you up with early access and a direct line to our product team. Afterwards, a 20-minute call or a few written notes would be a huge help, critical ones included.
 >
@@ -221,7 +221,7 @@ Invite eight respected people in documentation to try Document360 Lotus during e
 >
 > I'm [your name], [your role] at Document360. Your posts on API documentation and the writer's role in the AI era are some of the most thoughtful in our space.
 >
-> Early access to **Document360 Lotus** opens on 14 December. It's docs as code, synced both ways: developers keep writing in GitHub, writers and product managers keep working in Document360, and when both change the same lines, Lotus shows both versions so the team can choose what to keep.
+> Early access to **Document360 Lotus** opens on 14 December. It's docs as code, with GitHub and Document360 synced both ways: developers keep writing in GitHub, writers and product managers keep working in Document360, and when both change the same lines, Lotus shows both versions so the team can choose what to keep.
 >
 > We'd value your honest feedback before we take it further. If you're open to it, we'll set you up with early access and a direct line to our product team. Afterwards, a 20-minute call or a few written notes would be a huge help, critical ones included.
 >
@@ -251,7 +251,7 @@ Invite eight respected people in documentation to try Document360 Lotus during e
 >
 > I'm [your name], [your role] at Document360. [One sentence on why we value Jeneera's view: a talk, post or project of theirs.]
 >
-> Early access to **Document360 Lotus** opens on 14 December. It's docs as code, synced both ways: developers keep writing in GitHub, writers and product managers keep working in Document360, and when both change the same lines, Lotus shows both versions so the team can choose what to keep.
+> Early access to **Document360 Lotus** opens on 14 December. It's docs as code, with GitHub and Document360 synced both ways: developers keep writing in GitHub, writers and product managers keep working in Document360, and when both change the same lines, Lotus shows both versions so the team can choose what to keep.
 >
 > We'd value your honest feedback before we take it further. If you're open to it, we'll set you up with early access and a direct line to our product team. Afterwards, a 20-minute call or a few written notes would be a huge help, critical ones included.
 >

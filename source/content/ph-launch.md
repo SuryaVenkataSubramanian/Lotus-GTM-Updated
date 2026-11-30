@@ -5,7 +5,7 @@ Lotus launches as a new launch on the Document360 product page, so it inherits t
 | Field | Content |
 | --- | --- |
 | Launch name | Document360 Lotus (Beta) |
-| Tagline (42 of 60 characters) | Docs as code, synced both ways with GitHub |
+| Tagline (54 of 60 characters) | Docs as code. GitHub and Document360, synced both ways |
 | Description (≤260) | Lotus keeps your docs in a GitHub repo and in Document360, synced both ways. Developers commit Markdown and review in pull requests. Writers edit in the editor. Branch, merge & publish, and resolve conflicts, all in the browser. |
 | Categories | Knowledge base software, Developer tools, GitHub (check exact names in the category picker) |
 | Link | Lotus landing page with ?ref=producthunt |
@@ -17,7 +17,7 @@ Lotus launches as a new launch on the Document360 product page, so it inherits t
 | Slot | Asset | Headline on image |
 | --- | --- | --- |
 | 1 | 45-second commercial | — |
-| 2 | Hero visual | Docs as code. Synced both ways. |
+| 2 | Hero visual | Docs as code. GitHub and Document360, synced both ways. |
 | 3 | Choose Lotus (step 1 screen) | Pick how your team writes docs |
 | 4 | Connect with GitHub | Any repo. Any branch. Any folder. |
 | 5 | Coding-agent prompt | Your coding agent writes the setup |

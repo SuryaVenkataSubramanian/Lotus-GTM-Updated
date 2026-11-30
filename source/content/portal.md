@@ -8,7 +8,7 @@ Every version links "Join the waitlist" to the waitlist page with `utm_source=po
 
 <div class="pmk" data-bg="synced"><div class="pmk-ring"></div><div class="pmk-card tip"><div class="pmk-eb has-lk"><img class="lk" src="img:lockup" alt="Document360 Lotus"><span class="lk-sep"></span><span>Coming soon</span></div><h4>Create a docs-as-code project</h4><p>Connect a GitHub repo and branch when you create a project, and your docs stay in sync both ways.</p><div class="pmk-btns"><span class="wdg-btn">Join the waitlist</span><span class="pmk-ghost">Got it</span></div></div><span class="pmk-tag">V3 · Tooltip on New project</span></div>
 
-<div class="pmk" data-bg="synced"><div class="pmk-banner"><img src="img:mascot" alt="" width="30" height="30"><p><b>Docs as code, synced both ways.</b> Document360 Lotus brings two-way GitHub sync to Document360. Early access spots are limited.</p><span class="wdg-btn light">Join the waitlist</span></div><span class="pmk-tag">V4 · Top banner</span></div>
+<div class="pmk" data-bg="synced"><div class="pmk-banner"><img src="img:mascot" alt="" width="30" height="30"><p><b>Docs as code. GitHub and Document360, synced both ways.</b> Document360 Lotus brings two-way GitHub sync to Document360. Early access spots are limited.</p><span class="wdg-btn light">Join the waitlist</span></div><span class="pmk-tag">V4 · Top banner</span></div>
 
 <div class="pmk" data-bg="synced"><div class="pmk-dot"></div><div class="pmk-card hot"><h4>Publish through a pull request?</h4><p>With Document360 Lotus, every publish is one reviewed commit, and a protected main branch gets a pull request automatically.</p><div class="pmk-btns"><span class="wdg-btn">Join the waitlist</span><span class="pmk-ghost">Dismiss</span></div></div><span class="pmk-tag">V5 · Hotspot on Publish</span></div>
 
@@ -17,7 +17,7 @@ Every version links "Join the waitlist" to the waitlist page with `utm_source=po
 | V1 | Modal | Docs as code is here: meet Document360 Lotus | A new project type that keeps your docs in a GitHub repo and lets your team edit them in Document360. Changes sync both ways. ✓ Two-way GitHub sync on any branch ✓ Writers edit with no GitHub account ✓ Pull requests and conflicts handled in the editor | Not now |
 | V2 | Slideout (GitHub extension users) | Two-way GitHub sync is coming | Today, GitHub changes flow into Document360. With Document360 Lotus, edits in Document360 flow back to GitHub too, on any branch. | — |
 | V3 | Tooltip on New project | Create a docs-as-code project | Connect a GitHub repo and branch when you create a project, and your docs stay in sync both ways. | Got it |
-| V4 | Top banner | Docs as code, synced both ways. | Document360 Lotus brings two-way GitHub sync to Document360. Early access spots are limited. | Dismiss |
+| V4 | Top banner | Docs as code. GitHub and Document360, synced both ways. | Document360 Lotus brings two-way GitHub sync to Document360. Early access spots are limited. | Dismiss |
 | V5 | Hotspot on Publish | Publish through a pull request? | With Document360 Lotus, every publish is one reviewed commit, and a protected main branch gets a pull request automatically. | Dismiss |
 
 ## Winning versions

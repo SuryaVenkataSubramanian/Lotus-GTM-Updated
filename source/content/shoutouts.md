@@ -25,7 +25,7 @@ Replace `[waitlist link]` with the tracked waitlist URL for each channel (for ex
 >
 > For years, teams have asked us the same question: can our docs live in GitHub and still be easy for everyone to edit?
 >
-> We've been building the answer. Meet Document360 Lotus, docs as code, synced both ways.
+> We've been building the answer. Meet Document360 Lotus, docs as code, with GitHub and Document360 synced both ways.
 >
 > Join the waitlist to be among the first to try it: [waitlist link]
 >
@@ -57,7 +57,7 @@ Replace `[waitlist link]` with the tracked waitlist URL for each channel (for ex
 
 **LinkedIn**
 
-> Docs as code, synced both ways.
+> Docs as code. GitHub and Document360, synced both ways.
 >
 > With Document360 Lotus, a change committed in GitHub shows up in Document360, and an edit published in Document360 goes back to GitHub as a commit. Connect any branch and any docs folder.
 >
@@ -125,7 +125,7 @@ Replace `[waitlist link]` with the tracked waitlist URL for each channel (for ex
 
 > Early access to Document360 Lotus opens today. 🪷
 >
-> We're inviting selected teams from the waitlist to try docs as code, synced both ways between GitHub and Document360.
+> We're inviting selected teams from the waitlist to try docs as code, with GitHub and Document360 synced both ways.
 >
 > Not on the list yet? Join now and we'll be in touch as spots open: [waitlist link]
 >
@@ -133,7 +133,7 @@ Replace `[waitlist link]` with the tracked waitlist URL for each channel (for ex
 
 **X**
 
-> Early access to Document360 Lotus opens today. Docs as code, synced both ways. Join the waitlist: [waitlist link]
+> Early access to Document360 Lotus opens today. Docs as code. GitHub and Document360, synced both ways. Join the waitlist: [waitlist link]
 
 ### Post 8 · 16 December · Recap
 

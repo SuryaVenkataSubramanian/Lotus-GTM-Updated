@@ -25,7 +25,7 @@ A docs rivalry played like a Test match: an English developer and an Australian 
 | 6 | 0:38–0:46 | Tilly edits in the Document360 editor and clicks Publish. Oliver's GitHub shows a fresh commit credited to her | OLIVER: "You committed? You don't even have a GitHub account." TILLY: "Don't need one, Ollie." | Writers need no GitHub account |
 | 7 | 0:46–0:58 | Both type into the same paragraph at the same moment. A review screen appears like a match replay: "Conflict in Quick start", GitHub's version and Tilly's side by side. Both lean in to their screens | NIGEL (V/O): "And it's gone upstairs to the third umpire." Tilly clicks Keep both. A green "Resolved" appears. BRUCE (V/O): "Nothing overwritten. Nobody loses their work." | Both versions, side by side. Nothing silently overwritten. |
 | 8 | 0:58–1:06 | Both raise their mugs to the camera, tea and flat white, the screens now showing the same article | OLIVER: "Same docs." TILLY: "Same docs." OLIVER: "Still winning the cricket, though." TILLY: "Keep dreaming, mate." The kookaburra laughs again | |
-| 9 | 1:06–1:12 | End card: Document360 logo and the Lotus mascot | NIGEL and BRUCE (together, grudgingly): "Document360 Lotus." | Docs as code, synced both ways. Join the waitlist. |
+| 9 | 1:06–1:12 | End card: Document360 logo and the Lotus mascot | NIGEL and BRUCE (together, grudgingly): "Document360 Lotus." | Docs as code. GitHub and Document360, synced both ways. Join the waitlist. |
 
 ## Version 2: Out of Sync
 
@@ -48,7 +48,7 @@ Two English-speaking colleagues working in Paris keep different copies of the sa
 | 6 | 0:40–0:48 | Ethan commits; Grace's article updates with a green "Synced" tag. Grace edits and publishes; the change appears in Ethan's GitHub, credited to her | ETHAN: "That's your edit, in my repository." GRACE: "And I never opened GitHub." | Synced both ways. No GitHub account for writers. |
 | 7 | 0:48–1:00 | Both edit the same sentence at the same moment. Lotus shows both versions side by side. Grace considers, then clicks Keep both, and "Resolved" appears | GRACE (V/O): "When we change the same sentence, Lotus doesn't overwrite either of us. It shows both versions, and we decide together." | Both versions, side by side. Nothing silently overwritten. |
 | 8 | 1:00–1:08 | They finally meet in person at a café terrace, laptops open on the same article, and raise their coffee cups | ETHAN: "Same docs?" GRACE: "Same docs." | |
-| 9 | 1:08–1:12 | End card: Document360 logo and the Lotus mascot | GRACE (V/O): "Document360 Lotus. Docs as code, synced both ways." | Join the waitlist. |
+| 9 | 1:08–1:12 | End card: Document360 logo and the Lotus mascot | GRACE (V/O): "Document360 Lotus. Docs as code. GitHub and Document360, synced both ways." | Join the waitlist. |
 
 ## Production notes
 

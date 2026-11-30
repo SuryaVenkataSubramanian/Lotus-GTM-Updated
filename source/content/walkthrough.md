@@ -18,7 +18,7 @@ A 3-minute screen walkthrough of the real Lotus flow, from choosing Lotus to mer
 | # | Time | On screen | Voiceover |
 | --- | --- | --- | --- |
 | 1 | 0:00–0:15 | Split screen: `quick-start.md` in GitHub says "Download report"; the help center article still says "Export CSV" | "Most teams have two copies of every doc: Markdown in the repo, and a pasted copy in the help center. And they never match for long." |
-| 2 | 0:15–0:25 | Lotus mascot animates in. Title: "Document360 Lotus: docs as code, synced both ways" | "This is Document360 Lotus. Your docs live in GitHub, your team works in Document360, and every change lands on both sides." |
+| 2 | 0:15–0:25 | Lotus mascot animates in. Title: "Document360 Lotus: docs as code, with GitHub and Document360 synced both ways" | "This is Document360 Lotus. Your docs live in GitHub, your team works in Document360, and every change lands on both sides." |
 | 3 | 0:25–0:40 | Step 1: "How does your team write docs?" Cursor selects **Document360 Lotus** | "Start a project and choose Document360 Lotus. It's the docs-as-code path, built into Document360." |
 | 4 | 0:40–1:00 | Connect with GitHub: authorize, install the GitHub App, choose `acme/docs`, branch `main`, toggle "Docs are in a subdirectory" | "Authorize GitHub, install the app, and pick any repository and branch. Docs in a subfolder? Point Lotus at it." |
 | 5 | 1:00–1:20 | "Required file missing: d360.json". Click **Copy prompt**, paste into Claude Code, agent commits the file, click **I've added it, re-check** | "Lotus maps your folders to categories with a small manifest called d360.json. Don't have one? Copy this prompt into your coding agent. It builds the file and commits it. Re-check, and you're ready." |

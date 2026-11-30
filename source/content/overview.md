@@ -12,7 +12,7 @@ Every asset in this command center follows the latest product requirements (PRD 
 | --- | --- |
 | Product | Document360 Lotus (Beta): docs as code with two-way GitHub sync, one-click publishing, branches and pull requests, and conflict resolution inside Document360 |
 | One-liner | Your docs in GitHub. Your team in Document360. Always in sync. |
-| Landing page H1 | Docs as code, synced both ways |
+| Landing page H1 | Docs as code. GitHub and Document360, synced both ways |
 | Audiences | Engineering-led docs teams, technical writers who work alongside developers, product managers; Document360 customers with developer docs first |
 | Launch | Product Hunt, 12:01 AM PST on launch day; maker: Saravana |
 | Primary goal | #1 in Knowledge base software and #1 Product of the Day |
