@@ -10,7 +10,6 @@ This repository is the complete go-to-market kit for Document360 Lotus, the docs
 | --- | --- |
 | `/` | GTM command center: 22 launch assets, filters by type and phase, search, and the full resource in a pop-up |
 | `/landing` | Waitlist landing page with the GradientASCII hero animation and the Document360 ⟷ Lotus ⟷ GitHub visual |
-| `/waitlist`, `/lotus` | Short links to the waitlist landing page (`/landing`); the old `/waitlist-landing-page` link redirects there too |
 | `/newsletters/lotus-newsletter-existing-customers` | Customer newsletter (HTML for Ortto) |
 | `/newsletters/lotus-newsletter-trial-demo-leads` | Trial and demo leads newsletter (HTML for Ortto) |
 
@@ -40,3 +39,11 @@ Inter and Plus Jakarta Sans; Document360 primary `#7f56d9` (buttons `#6941c6`), 
 - Don't claim Analytics, custom pages, article templates, public API, integrations, Find & Replace, recycle bin, archive, scheduled publish or unpublishing for Lotus.
 - Lotus is a new project type: don't promise to convert existing Document360 projects.
 - Auto Fix suggests SEO descriptions, tags and related articles (empty fields only).
+
+## Activity tracker (status and notes)
+
+Every activity card has a status (Not started, In progress, Completed) and a notes thread. The schedule at the top lists dated activities in order.
+
+- On Vercel, status and notes are shared through `api/tracker.js`, which stores them in Upstash Redis. Connect a Redis database from Vercel > Storage > Marketplace (Upstash) so the `KV_REST_API_URL` / `KV_REST_API_TOKEN` (or `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN`) environment variables exist, then redeploy.
+- Until storage is connected, the page saves status and notes in each person's browser only and says so on screen.
+- People add their name once before posting a note; it's remembered in their browser.

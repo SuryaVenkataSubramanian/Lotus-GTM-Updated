@@ -1,0 +1,135 @@
+/* ---- Activity tracker: status + notes ----
+   Storage, in order: the artifact's shared db on claude.ai; a /api/tracker endpoint on the hosted site;
+   otherwise this browser only. */
+(function(){
+  var LABEL={not_started:'Not started',in_progress:'In progress',completed:'Completed'};
+  var VALID=['not_started','in_progress','completed'];
+  var items={};            // id -> {status, notes:[{name|by,text,at}], noteCount}
+  var store=null, canWrite=true, needName=false, openId=null, unsubNotes=null, userNs=null;
+  var modeEl=document.getElementById('trk-mode');
+  function item(id){ return items[id]||(items[id]={status:'not_started',notes:[],noteCount:0}); }
+  function setMode(t){ if(!t){ modeEl.hidden=true; return; } modeEl.hidden=false; modeEl.textContent=t; }
+
+  function paintCards(){
+    document.querySelectorAll('.card[data-id]').forEach(function(c){
+      var it=item(c.dataset.id); c.dataset.status=it.status;
+      var sel=c.querySelector('.st-sel'); if(sel){ sel.value=it.status; sel.disabled=!canWrite; }
+      var n=c.querySelector('.st-notes'); if(n){ var k=it.noteCount||0; n.textContent=k+(k===1?' note':' notes'); }
+    });
+    document.querySelectorAll('[data-sc]').forEach(function(el){ var st=item(el.dataset.sc).status; el.textContent=LABEL[st]; el.className='sc-st '+st; });
+    if(window.__applyFilters) window.__applyFilters();
+  }
+  function fmt(t){ try{ return new Date(t).toLocaleString(undefined,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}); }catch(e){ return ''; } }
+  function paintDlg(){
+    if(!openId) return; var it=item(openId);
+    document.querySelectorAll('.trk-seg [data-set]').forEach(function(b){ b.setAttribute('aria-checked', String(b.dataset.set===it.status)); b.disabled=!canWrite; });
+    document.getElementById('trk-form').hidden=!canWrite; document.getElementById('trk-ro').hidden=canWrite;
+    var nameEl=document.getElementById('trk-name'); nameEl.hidden=!needName;
+    if(needName&&!nameEl.value){ try{ nameEl.value=localStorage.getItem('lotus-tracker-name')||''; }catch(e){} }
+    var ol=document.getElementById('trk-notes'); ol.textContent='';
+    var notes=(it.notes||[]).slice().sort(function(a,b){ return (a.at||0)-(b.at||0); });
+    if(!notes.length){ var li=document.createElement('li'); li.className='none'; li.textContent='No notes yet. Add progress, links or blockers for the team.'; ol.appendChild(li); return; }
+    var ids=notes.map(function(n){ return n.by; }).filter(Boolean);
+    function draw(profiles){
+      ol.textContent='';
+      notes.forEach(function(n){
+        var li=document.createElement('li'), who=document.createElement('span'), txt=document.createElement('span');
+        var name=n.name||(profiles&&n.by&&profiles[n.by]&&profiles[n.by].name)||'Someone';
+        who.className='who'; who.textContent=name+' · '+fmt(n.at); txt.className='txt'; txt.textContent=n.text;
+        li.appendChild(who); li.appendChild(txt); ol.appendChild(li);
+      });
+    }
+    draw(null);
+    if(userNs&&ids.length&&userNs.profiles){ userNs.profiles(ids).then(function(p){ if(openId) draw(p); },function(){}); }
+  }
+
+  // ---------- storage adapters ----------
+  function localStore(){
+    var KEY='lotus-tracker-v1';
+    function load(){ try{ return JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ return {}; } }
+    function save(o){ try{ localStorage.setItem(KEY, JSON.stringify(o)); }catch(e){} }
+    return {
+      start:function(){ var o=load(); Object.keys(o).forEach(function(id){ var v=o[id]; items[id]={status:v.status||'not_started',notes:v.notes||[],noteCount:(v.notes||[]).length}; }); paintCards(); },
+      setStatus:function(id,st){ var o=load(); o[id]=o[id]||{notes:[]}; o[id].status=st; save(o); var it=item(id); it.status=st; paintCards(); paintDlg(); return Promise.resolve(); },
+      addNote:function(id,text,name){ var o=load(); o[id]=o[id]||{status:'not_started',notes:[]}; o[id].notes=o[id].notes||[]; var n={name:name,text:text,at:Date.now()}; o[id].notes.push(n); save(o); var it=item(id); it.notes=o[id].notes; it.noteCount=it.notes.length; paintCards(); paintDlg(); return Promise.resolve(); },
+      open:function(){}, close:function(){}
+    };
+  }
+  function apiStore(){
+    var timer=null;
+    function merge(data){ Object.keys(data||{}).forEach(function(id){ var v=data[id]||{}; items[id]={status:VALID.indexOf(v.status)>-1?v.status:'not_started',notes:Array.isArray(v.notes)?v.notes:[],noteCount:Array.isArray(v.notes)?v.notes.length:0}; }); paintCards(); paintDlg(); }
+    function pull(){ return fetch('/api/tracker',{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).then(function(j){ if(j&&j.items) merge(j.items); }).catch(function(){}); }
+    function send(body){ return fetch('/api/tracker',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){ if(!r.ok) throw new Error('save failed'); return r.json(); }).then(function(j){ if(j&&j.items) merge(j.items); }); }
+    return {
+      start:function(initial){ merge(initial); timer=setInterval(function(){ if(!document.hidden) pull(); },20000); document.addEventListener('visibilitychange',function(){ if(!document.hidden) pull(); }); },
+      setStatus:function(id,st){ item(id).status=st; paintCards(); paintDlg(); return send({id:id,status:st}); },
+      addNote:function(id,text,name){ return send({id:id,note:{name:name,text:text}}); },
+      open:function(){ pull(); }, close:function(){}
+    };
+  }
+  function claudeStore(db,me){
+    return {
+      start:function(){
+        var to=setTimeout(function(){ setMode('Status and notes are taking longer than usual to load.'); },10000);
+        db.collection('tracker').onSnapshot(function(snap){ clearTimeout(to); setMode('');
+          snap.docs.forEach(function(d){ var v=d.data()||{}; var it=item(d.id); it.status=VALID.indexOf(v.status)>-1?v.status:'not_started'; it.noteCount=typeof v.notes==='number'?v.notes:0; });
+          paintCards(); paintDlg();
+        },function(e){ clearTimeout(to); setMode('Status and notes are unavailable right now.'); });
+      },
+      setStatus:function(id,st){ var it=item(id); it.status=st; paintCards(); paintDlg();
+        return db.doc('tracker/'+id).set({status:st,notes:it.noteCount||0,updatedAt:Date.now(),by:me||''}); },
+      addNote:function(id,text){ var it=item(id);
+        return db.collection('tracker/'+id+'/notes').add({text:text,at:Date.now(),by:me||''}).then(function(){
+          return db.doc('tracker/'+id).set({status:it.status,notes:(it.noteCount||0)+1,updatedAt:Date.now(),by:me||''}); }); },
+      open:function(id){
+        if(unsubNotes){ unsubNotes(); unsubNotes=null; }
+        unsubNotes=db.collection('tracker/'+id+'/notes').orderBy('at').onSnapshot(function(snap){
+          var it=item(id); it.notes=snap.docs.map(function(d){ return d.data()||{}; }); if(openId===id) paintDlg(); },function(){});
+      },
+      close:function(){ if(unsubNotes){ unsubNotes(); unsubNotes=null; } }
+    };
+  }
+
+  // ---------- wiring ----------
+  document.addEventListener('change',function(e){
+    var sel=e.target.closest&&e.target.closest('.st-sel'); if(!sel||!store) return;
+    var id=sel.dataset.st, st=sel.value; if(VALID.indexOf(st)<0) return;
+    store.setStatus(id,st).catch(function(){ setMode('That change could not be saved. Please try again.'); });
+  });
+  document.querySelectorAll('.trk-seg [data-set]').forEach(function(b){ b.addEventListener('click',function(){
+    if(!openId||!store||!canWrite) return; store.setStatus(openId,b.dataset.set).catch(function(){ setMode('That change could not be saved. Please try again.'); }); }); });
+  document.getElementById('trk-form').addEventListener('submit',function(e){
+    e.preventDefault(); if(!openId||!store) return;
+    var ta=document.getElementById('trk-text'), text=ta.value.trim(); if(!text) return;
+    var name='';
+    if(needName){ var nameEl=document.getElementById('trk-name'); name=nameEl.value.trim(); if(!name){ nameEl.focus(); return; } try{ localStorage.setItem('lotus-tracker-name',name); }catch(err){} }
+    var btn=this.querySelector('button'); btn.disabled=true;
+    store.addNote(openId,text.slice(0,2000),name.slice(0,80)).then(function(){ ta.value=''; },function(){ setMode('That note could not be saved. Please try again.'); }).then(function(){ btn.disabled=false; });
+  });
+  window.__trackerOpen=function(id,dateLabel){ openId=id; document.getElementById('trk-date').textContent=dateLabel||''; if(store) store.open(id); paintDlg(); };
+  window.__trackerClose=function(){ if(store) store.close(); openId=null; };
+  window.__trackerStatus=function(id){ return item(id).status; };
+
+  function useLocal(msg){ store=localStore(); needName=true; canWrite=true; setMode(msg); store.start(); }
+  function start(){
+    var cl=window.claude;
+    if(cl&&typeof cl.use==='function'){
+      Promise.all([cl.use('db'),cl.use('user')]).then(function(r){
+        var db=r[0], user=r[1]; userNs=user;
+        if(!db){ useLocal('Status and notes are saved in this browser only.'); return; }
+        var meP=user&&user.id?user.id():Promise.resolve(null), canP=user&&user.can?user.can('data.write'):Promise.resolve(null);
+        Promise.all([meP,canP]).then(function(v){ canWrite=v[1]!==false; needName=false; store=claudeStore(db,v[0]); store.start(); paintCards(); });
+      },function(){ useLocal('Status and notes are saved in this browser only.'); });
+      return;
+    }
+    if(/^https?:$/.test(location.protocol)){
+      fetch('/api/tracker',{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).then(function(j){
+        if(j&&j.items){ store=apiStore(); needName=true; canWrite=true; store.start(j.items); }
+        else useLocal('Shared storage isn’t connected yet, so status and notes are saved in this browser only.');
+      }).catch(function(){ useLocal('Shared storage isn’t connected yet, so status and notes are saved in this browser only.'); });
+      return;
+    }
+    useLocal('Status and notes are saved in this browser only.');
+  }
+  paintCards(); start();
+})();
