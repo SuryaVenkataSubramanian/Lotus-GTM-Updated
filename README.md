@@ -9,20 +9,20 @@ This repository is the complete go-to-market kit for Document360 Lotus, the docs
 | URL | What it is |
 | --- | --- |
 | `/` | GTM command center: 22 launch assets, filters by type and phase, search, and the full resource in a pop-up |
-| `/landing` | Waitlist landing page with the GradientASCII hero animation and the Document360 ⟷ Lotus ⟷ GitHub visual |
-| `/newsletters/lotus-newsletter-existing-customers` | Customer newsletter (HTML for Ortto) |
-| `/newsletters/lotus-newsletter-trial-demo-leads` | Trial and demo leads newsletter (HTML for Ortto) |
+| `/landing` | Waitlist landing page (V3 dark and light). The command center now links to the live page at https://document360v2.wpengine.com/docs-as-code/ |
+| `/newsletters/lotus-newsletter-existing-customers` | Existing customers newsletter (HTML for Ortto) |
+| `/newsletters/lotus-newsletter-trial-demo-leads` | Free trial and demo request leads newsletter (HTML for Ortto) |
 
 ## Folders
 
 | Folder | Contents |
 | --- | --- |
-| `assets/` | Images used by the landing page; `brand/` (Lotus mascot, Document360 logo in purple and white); `ads/` (20 paid social banners, 1200 × 628) |
-| `newsletters/` | Both HTML emails, `lotus-banner.png` and `document360-logo.png` (upload both to Ortto and swap the image `src` values marked in each email before sending) |
+| `assets/` | Images used by the landing page; `brand/` (Lotus mascot, Document360 logo, and the Document360 Lotus logo lockup in light, on-dark and white versions); `ads/customers/` and `ads/writers-pms/` (two premium paid social sets, six 1200 × 628 banners each) |
+| `newsletters/` | Both HTML emails and `img/` (hero banners and product shots). The emails load their images from this site; to serve them from Ortto instead, upload the images and swap each `src` |
 | `lotus-hero/` | `LotusHero.jsx` for the live site; add the component with `npx shadcn@latest add @react-bits/GradientASCII-JS-CSS` |
 | `source/content/` | Every command center resource as Markdown (strategy, product tour, competitive, blog, scripts, Product Hunt, influencers, paid social and more) |
 | `source/images/` | Screenshots from the Lotus design, hero visuals and thumbnails used by the command center |
-| `source/build/` | The Python builders that generated the command center, landing page and emails |
+| `source/build/` | The Python builders. `build_v4.py` renders the logo lockup, both newsletters and the two ad sets with headless Chrome; `patch_v4.js` applies them to the command center |
 
 ## Theme
 

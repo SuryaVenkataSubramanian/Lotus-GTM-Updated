@@ -15,7 +15,7 @@
 > - Writers don't need a GitHub account: what they can do follows their Document360 role.
 > - Publish every change in one reviewed commit. If main is protected, Lotus opens a pull request instead.
 >
-> We're opening early access to a small group, and community members are first in line: [Join the waitlist](https://document360v2.wpengine.com/lotus-waitlist-2/?utm_source=community&utm_medium=post&utm_campaign=lotus_waitlist)
+> We're opening early access to a small group, and community members are first in line: [Join the waitlist](https://document360v2.wpengine.com/docs-as-code/?utm_source=community&utm_medium=post&utm_campaign=lotus_waitlist)
 >
 > One question for you: where do your docs live today, in a repo, in Document360, or both? Reply below. Your answers will shape our migration guides.
 

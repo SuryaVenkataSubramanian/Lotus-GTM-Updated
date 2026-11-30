@@ -1,0 +1,37 @@
+<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@400;500;600;700;800&display=block" rel="stylesheet"><style>
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:'Google Sans Flex','Inter',sans-serif;-webkit-font-smoothing:antialiased}
+.dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.10) 1px,transparent 1.2px);background-size:22px 22px;
+  -webkit-mask-image:radial-gradient(ellipse at 70% 40%,#000 0%,transparent 70%);mask-image:radial-gradient(ellipse at 70% 40%,#000 0%,transparent 70%)}
+.glow{position:absolute;border-radius:50%;filter:blur(70px)}
+.grad-t{background:linear-gradient(92deg,#b58cff 0%,#e07bff 45%,#ff7ab8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.grad-t-l{background:linear-gradient(92deg,#7300d6 0%,#a43be8 45%,#f0469a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.chip{display:inline-flex;align-items:center;gap:10px;border-radius:999px;font-weight:600;white-space:nowrap}
+.win{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 40px 80px -20px rgba(40,0,90,.45),0 0 0 1px rgba(255,255,255,.12)}
+.win .bar{height:34px;background:#f4f2f8;display:flex;align-items:center;gap:7px;padding:0 14px;border-bottom:1px solid #e9e6f0}
+.win .bar i{width:11px;height:11px;border-radius:50%;background:#e2dde9}
+.win .bar b{margin-left:14px;font:600 13px 'Inter',sans-serif;color:#77727f;letter-spacing:.1px}
+.win img{display:block;width:100%}
+
+.b{position:relative;width:620px;height:350px;overflow:hidden;background:#0d0d12;color:#fff}
+.txt{position:absolute;left:36px;top:38px;width:345px;z-index:3}
+.eb{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 7px;border-radius:999px;background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.16);font-size:11.5px;font-weight:600;letter-spacing:.2px}
+.eb img{width:20px;height:20px}
+h1{margin:18px 0 0;font-size:35px;line-height:1.05;letter-spacing:-1px;font-weight:700}
+p{margin:14px 0 0;font-size:14.5px;line-height:1.45;color:#c9c6d6;width:320px}
+.m{position:absolute;right:18px;top:40px;width:250px;z-index:2;filter:drop-shadow(0 25px 40px rgba(115,0,214,.55))}
+.ring{position:absolute;right:-6px;top:22px;width:300px;height:300px;border-radius:50%;border:1px solid rgba(255,255,255,.08);z-index:1}
+.ring.r2{right:-46px;top:-18px;width:380px;height:380px;border-color:rgba(255,255,255,.05)}
+.sp{position:absolute;left:36px;bottom:30px;z-index:3}
+.beam{position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#5b5bf5,#a43be8 45%,#ee3f9b)}
+</style></head><body><div class="b">
+<div class="glow" style="width:340px;height:340px;right:-20px;top:-10px;background:#7300d6;opacity:.75"></div>
+<div class="glow" style="width:240px;height:240px;right:150px;top:170px;background:#f0469a;opacity:.45"></div>
+<div class="glow" style="width:220px;height:220px;left:-80px;top:-90px;background:#530df0;opacity:.35"></div>
+<div class="dots"></div><div class="ring"></div><div class="ring r2"></div>
+<img class="m" src="file:///C:/Users/SuryaVenkatasubraman/Music/Lotus-GTM-Updated/Lotus-GTM-Updated/assets/brand/lotus-mascot-512.png" alt="">
+<div class="txt"><span class="eb"><img src="file:///C:/Users/SuryaVenkatasubraman/Music/Lotus-GTM-Updated/Lotus-GTM-Updated/assets/brand/lotus-mascot-512.png">Document360 Lotus · Early access for customers</span>
+<h1>Docs as code.<br><span class="grad-t">Synced both ways.</span></h1><p>Your repo in GitHub. Your team in Document360. One doc, always in sync.</p></div>
+<div class="sp"><div class="chip" style="padding:7.199999999999999px 12.959999999999999px;font-size:12.24px;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(8px)"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span><span style="font-size:14.399999999999999px" class="grad-t">&#8644;</span><img src="file:///C:/Users/SuryaVenkatasubraman/Music/Lotus-GTM-Updated/Lotus-GTM-Updated/assets/brand/lotus-mascot-512.png" style="width:15.84px;height:15.84px"><span>Document360</span></div></div><div class="beam"></div>
+</div></body></html>
