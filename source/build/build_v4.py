@@ -368,41 +368,139 @@ u+#body a{{color:inherit;text-decoration:none}}
 """
 
 
+def email_simple(c, preview=False):
+    """Short, plain product-update email (existing customers)."""
+    lock = furl(os.path.join(BRAND, "document360-lotus-lockup.png")) if preview else f"{SITE}/assets/brand/document360-lotus-lockup.png"
+    cta = lambda pos: f"{WAITLIST}?utm_source=email&amp;utm_medium=newsletter&amp;utm_campaign=lotus-waitlist&amp;utm_content={c['utm']}_{pos}"
+    greet = "Hi Alex," if preview else '{% if people.first-name != "None" %}Hi {{ people.first-name }},{% else %}Hi There,{% endif %}'
+    P = f'margin:0 0 16px 0;{F}font-size:16px;line-height:1.65;color:#3d3d48;'
+    intro = "".join(f'<p style="{P}">{s}</p>' for s in c["intro"])
+    outro = "".join(f'<p style="{P}">{s}</p>' for s in c["outro"])
+    rows = ""
+    for i, (m, a, b) in enumerate(c["table"]):
+        bb = "" if i == len(c["table"]) - 1 else "border-bottom:1px solid #eeeaf5;"
+        rows += (f'<tr><td class="compare-td" style="padding:12px 14px;{F}font-size:14px;line-height:1.45;color:#0d0d12;font-weight:700;{bb}">{esc(m)}</td>'
+                 f'<td class="compare-td" style="padding:12px 14px;{F}font-size:14px;line-height:1.45;color:#6b6b76;{bb}">{esc(a)}</td>'
+                 f'<td class="compare-td" style="padding:12px 14px;{F}font-size:14px;line-height:1.45;color:#6b00c9;font-weight:700;{bb}background-color:#fbf8ff;">{esc(b)}</td></tr>')
+    th = f'padding:12px 14px;{F}font-size:13px;font-weight:600;color:#ffffff;letter-spacing:0.3px;'
+    return f"""<!DOCTYPE html>
+<html lang="en" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light only">
+<title>{esc(c['subject'])}</title>
+<!--[if mso]><xml><o:OfficeDocumentSettings><o:PixelsPerInch>96</o:PixelsPerInch><o:AllowPNG/></o:OfficeDocumentSettings></xml><![endif]-->
+<!--[if !mso]><!--><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" type="text/css"><!--<![endif]-->
+<style>
+body,table,td,a{{-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%}}
+table,td{{mso-table-lspace:0pt;mso-table-rspace:0pt}}
+img{{-ms-interpolation-mode:bicubic;border:0;outline:none;text-decoration:none;height:auto;line-height:100%;display:block}}
+table{{border-collapse:collapse!important}}
+body{{margin:0!important;padding:0!important;width:100%!important;background-color:#f5f0ff}}
+a[x-apple-data-detectors]{{color:inherit!important;text-decoration:none!important;font-size:inherit!important;font-family:inherit!important;font-weight:inherit!important;line-height:inherit!important}}
+u+#body a{{color:inherit;text-decoration:none}}
+@media only screen and (max-width:620px){{
+ .container{{width:100%!important;max-width:100%!important}}
+ .px-mob{{padding-left:20px!important;padding-right:20px!important}}
+ .compare-th{{padding:10px 8px!important;font-size:11px!important}}
+ .compare-td{{padding:10px 8px!important;font-size:12px!important}}
+ .tagline{{display:none!important}}
+}}
+</style>
+</head>
+<body id="body" style="margin:0;padding:0;background-color:#f5f0ff;">
+<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:#f5f0ff;opacity:0;">{esc(c['preheader'])} &zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;</div>
+<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color:#f5f0ff;">
+<tr><td align="center" style="padding:20px 12px 24px 12px;">
+
+<!-- Header: Document360 Lotus lockup + tagline -->
+<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="620" class="container" style="width:620px;max-width:620px;">
+<tr>
+<td align="left" valign="middle" style="padding:6px 4px 16px 4px;"><a href="{cta('logo')}" target="_blank"><img src="{lock}" width="200" alt="Document360 Lotus" style="display:block;width:200px;max-width:200px;height:auto;border:0;"></a></td>
+<td align="right" valign="middle" class="tagline" style="padding:6px 4px 16px 4px;{F}font-size:12.5px;font-weight:700;font-style:italic;color:#7300d6;">{esc(c['tagline'])}</td>
+</tr>
+</table>
+
+<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="620" class="container" style="width:620px;max-width:620px;background-color:#ffffff;border-radius:20px;overflow:hidden;">
+<tr><td style="height:6px;line-height:6px;font-size:0;background-color:#7300d6;background-image:linear-gradient(90deg,#530df0,#8b2cf5,#e0479e);">&nbsp;</td></tr>
+
+<!-- Message -->
+<tr><td class="px-mob" style="padding:34px 36px 4px 36px;">
+<p style="margin:0 0 14px 0;{F}font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#7300d6;">{esc(c['eyebrow'])}</p>
+<p style="margin:0 0 22px 0;{F}font-size:26px;line-height:1.25;font-weight:800;color:#0d0d12;letter-spacing:-0.4px;">{esc(c['headline'])}</p>
+<p style="margin:0 0 16px 0;{F}font-size:16px;line-height:1.6;color:#0d0d12;font-weight:600;">{greet}</p>
+{intro}
+</td></tr>
+
+<!-- What changes -->
+<tr><td class="px-mob" style="padding:10px 36px 0 36px;">
+<p style="margin:0 0 14px 0;{F}font-size:18px;line-height:1.3;font-weight:800;color:#0d0d12;">{esc(c['table_h'])}</p>
+<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="border:1px solid #eeeaf5;border-radius:14px;border-collapse:separate;overflow:hidden;">
+<tr>
+<td class="compare-th" width="26%" style="background-color:#0d0d12;{th}">&nbsp;</td>
+<td class="compare-th" width="35%" style="background-color:#0d0d12;{th}">{esc(c['col_a'])}</td>
+<td class="compare-th" width="39%" style="background-color:#7300d6;background-image:linear-gradient(92deg,#7300d6,#c026d3);{th}">{esc(c['col_b'])}</td>
+</tr>
+{rows}
+</table>
+</td></tr>
+
+<!-- Waitlist -->
+<tr><td class="px-mob" style="padding:28px 36px 8px 36px;">
+{outro}
+<table role="presentation" border="0" cellpadding="0" cellspacing="0" style="margin:6px 0 18px 0;"><tr><td align="center" bgcolor="#7300d6" style="border-radius:999px;background-color:#7300d6;background-image:linear-gradient(100deg,#530df0,#8b2cf5 55%,#e0479e);">
+<a href="{cta('button')}" target="_blank" style="display:inline-block;padding:0 28px;{F}font-size:16px;font-weight:700;line-height:48px;color:#ffffff;text-decoration:none;border-radius:999px;">{esc(c['cta_btn'])} &rarr;</a>
+</td></tr></table>
+<p style="margin:0 0 26px 0;{F}font-size:14px;line-height:1.6;color:#6b6b76;">{esc(c['cta_note'])}</p>
+<p style="margin:0 0 30px 0;{F}font-size:16px;line-height:1.6;color:#3d3d48;">{c['signoff']}</p>
+</td></tr>
+</table>
+
+<!-- Footer -->
+<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="620" class="container" style="width:620px;max-width:620px;">
+<tr><td class="px-mob" align="center" style="padding:24px 32px 8px 32px;">
+<p style="margin:0;{F}font-size:13px;line-height:1.6;color:#6b7180;text-align:center;">If you no longer wish to receive these emails you may change your <a href="https://document360.com/email-preference/?contactid={{{{ people.ap2_custom.contactidsystem-pipedrive }}}}" style="color:#7300d6;text-decoration:underline;">email preference</a> or <a href="{{{{ urls.unsubscribe }}}}" style="color:#7300d6;text-decoration:underline;">unsubscribe</a> at any time.</p>
+</td></tr>
+</table>
+
+</td></tr>
+</table>
+</body>
+</html>
+"""
+
+
 CUSTOMERS = dict(
+    simple=True,
     file="lotus-newsletter-existing-customers.html", utm="customers",
-    subject="Docs as code: GitHub and Document360, synced both ways",
-    preheader="End the manual work of keeping two copies of your documentation aligned. Early access opens to customers first.",
+    subject="Two-way GitHub sync is coming to Document360",
+    preheader="Introducing Document360 Lotus. We are shortlisting a few customers for early access.",
     tagline="Docs as code. GitHub and Document360, synced both ways.",
-    hero="hero-customers.png", hero_alt="Document360 Lotus. Docs as code: GitHub and Document360, synced both ways.",
-    story=[
-        "Most documentation teams maintain two versions of the truth.",
-        "Developers update Markdown in GitHub. Writers update articles in Document360. Someone reconciles the two by hand, and with every release the copies drift further apart, until customers are reading steps that no longer match the product.",
+    eyebrow="Product update for Document360 customers",
+    headline="From one-way to two-way GitHub sync",
+    intro=[
+        "Until now, the Document360 GitHub extension has worked in one direction. Markdown from your repository is imported into Document360, but edits made in Document360 do not go back to GitHub.",
+        "With <strong style=\"color:#0d0d12;\">Document360 Lotus</strong>, we are launching two-way sync. Developers keep committing in GitHub, your writers and product managers keep editing in Document360, and every change is synced in both directions.",
     ],
-    quote="Document360 Lotus removes the second copy. Developers commit in GitHub, writers edit in Document360, and every change is synced both ways.",
-    after=["<strong style=\"color:#0d0d12;\">Docs as code. GitHub and Document360, synced both ways.</strong> Document360 Lotus is a new project type that connects a GitHub repository and branch to your knowledge base, so engineering and documentation work from a single source of truth."],
-    table_h="Two disconnected copies, versus one source of truth",
-    table_intro="The same documentation, managed two ways. The difference shows up in every release.",
-    col_a="Today: two copies", col_b="With Document360 Lotus",
+    table_h="What you can expect",
+    col_a="GitHub extension today", col_b="With Document360 Lotus",
     table=[
-        ("Source of truth", "Split between a repository and a help center", "One GitHub repository, synced with Document360"),
-        ("Developer updates", "Copied across by hand", "Reflected in Document360 automatically"),
-        ("Writer updates", "Never reach the repository", "Committed back to GitHub"),
-        ("Concurrent edits", "The latest change overwrites the other", "Flagged for review, both versions side by side"),
-        ("GitHub access", "Needed by everyone who edits docs", "Needed only by developers"),
+        ("Sync direction", "GitHub to Document360 only", "Both ways, GitHub ⇄ Document360"),
+        ("Edits made in Document360", "Stay in Document360", "Committed back to GitHub when published"),
+        ("Same article changed in both places", "One change can overwrite the other", "Flagged, with both versions side by side"),
+        ("Who needs GitHub access", "Anyone updating the source files", "Only developers; writers work in Document360"),
+        ("Your existing projects", "Continue with one-way sync", "Stay as they are; Lotus is a new project type"),
     ],
-    product="product-customers.png", product_alt="The Review conflicts screen in Document360 Lotus",
-    product_cap="Review conflicts: compare both versions and choose what to keep.",
-    things_h="Designed for documentation and engineering teams",
-    things=[
-        ("&#128256;", "Connect any repository and branch", "Link a GitHub repository and branch when you create a Lotus project, including documentation stored in a subfolder."),
-        ("&#129302;", "Setup handled by your coding agent", "If the repository has no <strong>d360.json</strong>, paste the provided prompt into Claude Code, Cursor or Copilot and it generates the file."),
-        ("&#9989;", "Conflicts resolved with full context", "When the same article changes in both places, review each version side by side and keep either, or both."),
+    outro=[
+        "As a Document360 customer, you have priority on the waitlist. We are already shortlisting a small group of customers for early access.",
+        "If you are interested, join the waitlist and our team will get back to you.",
     ],
-    cta_eb="Early access for customers",
-    cta_h="GitHub and Document360, synced both ways.",
-    cta_p="Lotus is a new project type, so your existing projects remain unchanged. Join the waitlist and we will notify you when your early access is ready.",
     cta_btn="Join the waitlist",
-    cta_note="Early access is limited and offered to existing customers first.",
+    cta_note="Your current projects and the one-way GitHub extension keep working as they do today.",
+    signoff="Thanks,<br>The Document360 team",
 )
 
 LEADS = dict(
@@ -536,6 +634,8 @@ ADS_W = [
 def main():
     if "ads" in sys.argv[1:]:
         return build_ads()
+    if "email" in sys.argv[1:]:
+        return build_emails()
     print("lockups", [lockup(v) for v in ("light", "dark", "white")])
     hero_banner(os.path.join(NLIMG, "hero-customers.png"), "Document360 Lotus \u00b7 Early access for customers",
                 "Docs as code.", "GitHub and Document360,|synced both ways.", "Developers commit in GitHub. Writers edit in Document360. One source of truth.")
@@ -543,17 +643,23 @@ def main():
                 "Docs as code.", "GitHub and Document360,|synced both ways.", "Keep documentation in GitHub, with a knowledge base your whole team can edit.")
     product_shot(os.path.join(NLIMG, "product-customers.png"), "conflicts.jpg", "Resolved side by side")
     product_shot(os.path.join(NLIMG, "product-leads.png"), "synced.jpg", "Synced to GitHub")
+    build_emails()
+    build_ads()
+    print("done")
+
+
+def build_emails():
     for c in (CUSTOMERS, LEADS):
+        render = email_simple if c.get("simple") else email
         with open(os.path.join(NLDIR, c["file"]), "w", encoding="utf-8", newline="\n") as fh:
-            fh.write(email(c))
+            fh.write(render(c))
         key = "nlcust" if c is CUSTOMERS else "nlleads"
         png = os.path.join(WORK, key + ".png")
-        shot(email(c, preview=True), png, 680, 4200, scale=1, name="email-" + key)
+        shot(render(c, preview=True), png, 680, 4200, scale=1, name="email-" + key)
         crop_bottom(png, (245, 240, 255), margin=8)
         to_jpg(png, os.path.join(IMG, key + ".jpg"), quality=84)
         to_jpg(png, os.path.join(IMG, key + "_thumb.jpg"), top_crop=(680, 720), quality=84)
-    build_ads()
-    print("done")
+    print("emails done")
 
 
 def build_ads():
