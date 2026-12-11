@@ -6,7 +6,7 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..');
 const IDX = path.join(ROOT, 'index.html');
 const ID = 'outreach';
-const TITLE = 'PR and developer outreach (20 sites)';
+const TITLE = 'PR and developer outreach (21 sites)';
 
 function must(c, m) { if (!c) { console.error('FAILED: ' + m); process.exit(1); } }
 
@@ -285,6 +285,49 @@ Could you share availability and the commercial details for early January?`,
   },
 ];
 
+EXT.push({
+  name: 'Console.dev', url: 'https://console.dev', page: 'https://console.dev/advertise',
+  email: 'advertise@console.dev', ok: true,
+  offers: 'Newsletter main ad or contents-only ad (two slots per edition)', reach: '30K+ experienced engineers and engineering leaders',
+});
+
+// v7.1: emails are a short partnership request. No product or launch is named; they ask only for
+// commercial details for the first week of January.
+const FIT = {
+  'The New Stack': ['Hi The New Stack team,', 'Your readers build and run cloud-native platforms, which makes The New Stack a strong fit for us.'],
+  'InfoQ': ['Hello InfoQ team,', "InfoQ's community of architects and senior engineers is exactly the audience we want to reach."],
+  'DZone': ['Hi DZone team,', "DZone's practitioner community is a natural fit for our audience."],
+  'DevOps.com (Techstrong)': ['Hi Parker,', 'DevOps.com reaches the engineering teams we work with every day.'],
+  'HackerNoon': ['Hello HackerNoon team,', "HackerNoon's developer readership is one we would like to reach."],
+  'SD Times': ['Hello SD Times team,', 'SD Times speaks directly to the development leaders we serve.'],
+  'InfoWorld (Foundry)': ['Hello InfoWorld team,', "InfoWorld's developer and architect audience is a strong match for us."],
+  'LeadDev': ['Hello LeadDev team,', "LeadDev's engineering-leader community is exactly who we want to reach."],
+  'DEVOPSdigest': ['Hi Pete,', "DEVOPSdigest's coverage of DevOps tooling is closely aligned with our audience."],
+  'Developer Tech News (TechForge)': ['Hello Developer Tech team,', "Developer Tech's readership is a good match for our audience."],
+  'daily.dev': ['Hello daily.dev team,', 'daily.dev reaches developers where they discover new tools every day.'],
+  'DEV Community': ['Hi DEV team,', 'DEV is where much of our developer audience reads and writes.'],
+  'TLDR (Dev, DevOps)': ['Hello TLDR team,', 'TLDR Dev reaches the working engineers we want to be in front of.'],
+  'Write the Docs': ['Hello Write the Docs team,', 'Write the Docs is the home community for the documentation professionals we serve.'],
+  'Smashing Magazine': ['Hello Smashing team,', "Smashing Magazine's web developer audience is a strong fit for us."],
+  'Cooperpress (JavaScript Weekly, Node Weekly)': ['Hello Cooperpress team,', 'Your weekly newsletters reach the developers we most want to talk to.'],
+  'ByteByteGo': ['Hi ByteByteGo team,', 'Your readers care about clear technical thinking, which matches our audience well.'],
+  'Changelog': ['Hi Adam,', "Changelog's open-source and developer audience is a strong fit for us."],
+  "I'd Rather Be Writing (Tom Johnson)": ['Hi Tom,', 'Your readers are the technical writers and API documentation teams we serve.'],
+  'API Changelog': ['Hi Bruno,', 'Your readers are the API producers and documentation teams we serve.'],
+  'Console.dev': ['Hello Console team,', 'Your readers are experienced engineers looking for their next tool, which is exactly our audience.'],
+};
+const SHORT = n => n.replace(/ \(.*\)$/, '');
+for (const s of [...PR, ...EXT]) {
+  const f = FIT[s.name]; must(f, 'fit for ' + s.name);
+  s.subject = `Proposal for partnership: Document360 and ${SHORT(s.name)}`;
+  s.body = `${f[0]}
+
+I lead marketing at Document360. We are looking to partner with ${SHORT(s.name)} in the first week of January. ${f[1]}
+
+Would you be open to sharing your commercial details, including formats, rates and availability for that week? That will help us get the conversation going.`;
+  if (s.name === 'DEVOPSdigest') delete s.note;
+}
+
 // ---------------------------------------------------------------- markdown
 const cell = s => String(s).replace(/\|/g, '/');
 const table = list => `| # | Website | Link | Email | Collaboration offered | Reach |
@@ -299,18 +342,19 @@ const emails = (list, start) => list.map((s, i) => `### ${start + i}. ${s.name}
 ${quote(s.body + '\n\n' + SIGN)}
 `).join('\n');
 
-const MD = `## PR and developer outreach: 20 sites for the January launch
+const MD = `## PR and developer outreach: 21 sites for the first week of January
 
-Twenty sites where developers read and engage, each with a published route to collaborate. Ten are PR and developer media sites. Ten are developer community sites, newsletters and docs communities. None is a Document360 competitor or a vendor blog.
+Twenty-one sites where developers read and engage, each with a published route to collaborate. Ten are PR and developer media sites. Eleven are developer community sites, newsletters and docs communities. None is a Document360 competitor or a vendor blog.
 
 **Goal:** a dedicated blog post, a backlink, a site widget or ad placement, and a newsletter mention, live in the first week of January (week of 4 January 2027).
 
 **How to use this list**
 
 - Send the emails now. Most sites book January placements in December.
-- Each email is short, ready to send and asks for commercial details. Replace \`[Your name]\` before sending.
+- Each email is a short partnership proposal. It names Document360 only, not the product or the launch, and asks for commercial details for the first week of January. Replace \`[Your name]\` before sending.
 - "Form only" means the site publishes no email. Paste the email body into its form.
 - Every contact was checked on the site's own page on 11 December 2026, except DZone, whose site blocks automated checks.
+- Share product and launch details only after a site replies with its commercial details.
 - **Book first:** Write the Docs (January newsletter assets are due by the end of December), TLDR, Cooperpress and Changelog (one sponsor a week).
 - **Competitors already sponsor here:** documentation tools have sponsored Write the Docs and API Changelog, so book these early.
 
@@ -328,6 +372,23 @@ ${emails(PR, 1)}
 ## Outreach emails: developer community sites
 
 ${emails(EXT, 11)}
+## Your shortlist, mapped
+
+| Shortlist outlet | Where it is here |
+| --- | --- |
+| The New Stack | PR #1 (ask about a sponsor-contributed article; about two weeks from submission to publication) |
+| TLDR (Dev, Tech, AI) | Community #3 |
+| Changelog | Community #8 |
+| Write the Docs | Community #4 |
+| Hacker News | Not emailed: earned only, see below |
+| InfoQ | PR #2 |
+| daily.dev | Community #1 |
+| Console.dev | Community #11 (new) |
+| HackerNoon | PR #5 |
+| DEV Community | Community #2 |
+
+**Hacker News:** there is nothing to buy and no partnership contact. The only published email, hn@ycombinator.com, reaches the moderators and is not for commercial requests. Plan a Show HN post by the engineer who built the product, with a try-it-now link and a technical write-up.
+
 ## Not included, and why
 
 - **Nordic APIs:** new partnerships are paused while it plans 2027.
@@ -335,7 +396,7 @@ ${emails(EXT, 11)}
 - **SitePoint, Container Journal, ADTmag:** the sites blocked automated checks.
 - **Hacker Newsletter and DevOps Weekly:** no sponsor page.
 - **Read the Docs:** a documentation-hosting product, so it competes with Document360.
-- **Alternates:** Pointer (55K engineering leaders, suraj@pointer.io); Bytes.dev (sponsor@fireship.dev); Console.dev (advertise@console.dev).
+- **Alternates:** Pointer (55K engineering leaders, suraj@pointer.io); Bytes.dev (sponsor@fireship.dev).
 `;
 
 // ---------------------------------------------------------------- write into the command center
@@ -347,7 +408,7 @@ const esc = x => x.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&
 const asset = {
   id: ID, title: TITLE, cat: 'content', catLabel: 'Content and SEO', phase: 'warm', phaseLabel: 'Warm the crowd',
   channel: 'PR media, developer newsletters and communities', audience: 'Developers, DevOps, technical writers',
-  summary: 'Ten PR and developer media sites and ten developer communities, with contact emails and a short, ready-to-send collaboration email for each. Go-live: first week of January.',
+  summary: 'Ten PR and developer media sites and eleven developer communities, with contact emails and a short partnership email for each, asking for commercial details for the first week of January.',
   link: null, linkLabel: null, img: null, date: '2026-12-14', dateLabel: 'From 14 Dec 2026',
 };
 
