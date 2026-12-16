@@ -25,7 +25,7 @@ Paths inside the artifact (and in this repository):
 
 | Folder | Contents |
 | --- | --- |
-| `assets/` | Images used by the landing page; `brand/` (Lotus mascot, Document360 logo, and the Document360 Lotus logo lockup in light, on-dark and white versions); `ads/customers/` and `ads/writers-pms/` (two premium paid social sets, six 1200 × 628 banners each) |
+| `assets/` | Images used by the landing page; `brand/` (Lotus mascot, Document360 logo, and the Document360 Lotus logo lockup in light, on-dark and white versions); `ads/customers/` and `ads/leads/` (two paid social sets, ten 1200 × 628 banners each) |
 | `newsletters/` | Both HTML emails and `img/` (hero banners and product shots). The emails load their images from absolute URLs on the retired host (see below); upload the images to Ortto and swap each `src` before sending again |
 | `lotus-hero/` | `LotusHero.jsx` for the live site; add the component with `npx shadcn@latest add @react-bits/GradientASCII-JS-CSS` |
 | `source/content/` | Every command center resource as Markdown (strategy, product tour, competitive, blog, scripts, Product Hunt, influencers, paid social and more) |

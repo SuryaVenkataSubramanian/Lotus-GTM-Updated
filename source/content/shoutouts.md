@@ -6,22 +6,22 @@ Eight posts that launch Document360 Lotus and build the waitlist before and afte
 
 | # | Date | Theme | Outcome it shows | Visual |
 | --- | --- | --- | --- | --- |
-| 1 | 2 Dec | Launch: introducing Document360 Lotus | One source of truth for engineering and documentation | W1 · Docs as code, without Git overhead |
-| 2 | 4 Dec | The cost of two copies | Repository and knowledge base stay aligned on every release | C3 · End one-way documentation drift |
-| 3 | 6 Dec | Two-way GitHub sync, in practice | Changes flow both ways, from any repository, branch and folder | C1 · Your GitHub sync, now in both directions |
-| 4 | 8 Dec | Bring your repo: d360.json and your coding agent | Existing Markdown becomes a knowledge base in minutes | C5 · Set up in minutes, not sprints |
-| 5 | 10 Dec | The whole team contributes | Writers and PMs maintain docs in GitHub without Git | W2 · Contribute without a GitHub account |
-| 6 | 12 Dec | Conflicts, handled with confidence | Developers and writers work in parallel, and nothing is lost | C2 · Concurrent edits, resolved with clarity |
-| 7 | 14 Dec | Early access opens | What teams can do from day one | C6 · Early access for Document360 customers |
-| 8 | 16 Dec | Who Lotus is for | One release, a clear outcome for every role | W6 · One source of truth for every release |
+| 1 | 2 Dec | Launch: introducing Document360 Lotus | One source of truth for engineering and documentation | L1 · Docs as code, with a knowledge base built in |
+| 2 | 4 Dec | The cost of two copies | Repository and knowledge base stay aligned on every release | C9 · Stop copying docs between tools |
+| 3 | 6 Dec | Two-way GitHub sync, in practice | Changes flow both ways, from any repository, branch and folder | C1 · GitHub and your knowledge base, synced both ways |
+| 4 | 8 Dec | Bring your repo: d360.json and your coding agent | Existing Markdown becomes a knowledge base in minutes | L9 · Docs as code, set up by your coding agent |
+| 5 | 10 Dec | The whole team contributes | Writers and PMs maintain docs in GitHub without Git | L3 · Anyone can edit docs that live in GitHub |
+| 6 | 12 Dec | Conflicts, handled with confidence | Developers and writers work in parallel, and nothing is lost | L8 · Edit in parallel, overwrite nothing |
+| 7 | 14 Dec | Early access opens | What teams can do from day one | C2 · Docs as code, now in Document360 |
+| 8 | 16 Dec | Who Lotus is for | One release, a clear outcome for every role | L10 · One source of truth for engineering and docs |
 
-Replace `[waitlist link]` with the tracked waitlist URL for each channel, for example `https://document360v2.wpengine.com/docs-as-code/?utm_source=linkedin&utm_medium=organic&utm_campaign=lotus_launch_series&utm_content=post1`. The visuals are in `assets/ads/customers` (C) and `assets/ads/writers-pms` (W).
+Replace `[waitlist link]` with the tracked waitlist URL for each channel, for example `https://document360v2.wpengine.com/docs-as-code/?utm_source=linkedin&utm_medium=organic&utm_campaign=lotus_launch_series&utm_content=post1`. The visuals are in `assets/ads/customers` (C) and `assets/ads/leads` (L).
 
 ### Post 1 · 2 December · Launch: introducing Document360 Lotus
 
-**Outcome:** One source of truth for engineering and documentation. **Visual:** W1 · Docs as code, without Git overhead
+**Outcome:** One source of truth for engineering and documentation. **Visual:** L1 · Docs as code, with a knowledge base built in
 
-![W1 · Docs as code, without Git overhead](img:adw1)
+![L1 · Docs as code, with a knowledge base built in](img:adl1)
 
 **LinkedIn**
 
@@ -53,9 +53,9 @@ Replace `[waitlist link]` with the tracked waitlist URL for each channel, for ex
 
 ### Post 2 · 4 December · The cost of two copies
 
-**Outcome:** Repository and knowledge base stay aligned on every release. **Visual:** C3 · End one-way documentation drift
+**Outcome:** Repository and knowledge base stay aligned on every release. **Visual:** C9 · Stop copying docs between tools
 
-![C3 · End one-way documentation drift](img:adc3)
+![C9 · Stop copying docs between tools](img:adc9)
 
 **LinkedIn**
 
@@ -84,9 +84,9 @@ Replace `[waitlist link]` with the tracked waitlist URL for each channel, for ex
 
 ### Post 3 · 6 December · Two-way GitHub sync, in practice
 
-**Outcome:** Changes flow both ways, from any repository, branch and folder. **Visual:** C1 · Your GitHub sync, now in both directions
+**Outcome:** Changes flow both ways, from any repository, branch and folder. **Visual:** C1 · GitHub and your knowledge base, synced both ways
 
-![C1 · Your GitHub sync, now in both directions](img:adc1)
+![C1 · GitHub and your knowledge base, synced both ways](img:adc1)
 
 **LinkedIn**
 
@@ -117,9 +117,9 @@ Replace `[waitlist link]` with the tracked waitlist URL for each channel, for ex
 
 ### Post 4 · 8 December · Bring your repo: d360.json and your coding agent
 
-**Outcome:** Existing Markdown becomes a knowledge base in minutes. **Visual:** C5 · Set up in minutes, not sprints
+**Outcome:** Existing Markdown becomes a knowledge base in minutes. **Visual:** L9 · Docs as code, set up by your coding agent
 
-![C5 · Set up in minutes, not sprints](img:adc5)
+![L9 · Docs as code, set up by your coding agent](img:adl9)
 
 **LinkedIn**
 
@@ -145,9 +145,9 @@ Replace `[waitlist link]` with the tracked waitlist URL for each channel, for ex
 
 ### Post 5 · 10 December · The whole team contributes
 
-**Outcome:** Writers and PMs maintain docs in GitHub without Git. **Visual:** W2 · Contribute without a GitHub account
+**Outcome:** Writers and PMs maintain docs in GitHub without Git. **Visual:** L3 · Anyone can edit docs that live in GitHub
 
-![W2 · Contribute without a GitHub account](img:adw2)
+![L3 · Anyone can edit docs that live in GitHub](img:adl3)
 
 **LinkedIn**
 
@@ -176,9 +176,9 @@ Replace `[waitlist link]` with the tracked waitlist URL for each channel, for ex
 
 ### Post 6 · 12 December · Conflicts, handled with confidence
 
-**Outcome:** Developers and writers work in parallel, and nothing is lost. **Visual:** C2 · Concurrent edits, resolved with clarity
+**Outcome:** Developers and writers work in parallel, and nothing is lost. **Visual:** L8 · Edit in parallel, overwrite nothing
 
-![C2 · Concurrent edits, resolved with clarity](img:adc2)
+![L8 · Edit in parallel, overwrite nothing](img:adl8)
 
 **LinkedIn**
 
@@ -208,9 +208,9 @@ Replace `[waitlist link]` with the tracked waitlist URL for each channel, for ex
 
 ### Post 7 · 14 December · Early access opens
 
-**Outcome:** What teams can do from day one. **Visual:** C6 · Early access for Document360 customers
+**Outcome:** What teams can do from day one. **Visual:** C2 · Docs as code, now in Document360
 
-![C6 · Early access for Document360 customers](img:adc6)
+![C2 · Docs as code, now in Document360](img:adc2)
 
 **LinkedIn**
 
@@ -242,9 +242,9 @@ Replace `[waitlist link]` with the tracked waitlist URL for each channel, for ex
 
 ### Post 8 · 16 December · Who Lotus is for
 
-**Outcome:** One release, a clear outcome for every role. **Visual:** W6 · One source of truth for every release
+**Outcome:** One release, a clear outcome for every role. **Visual:** L10 · One source of truth for engineering and docs
 
-![W6 · One source of truth for every release](img:adw6)
+![L10 · One source of truth for engineering and docs](img:adl10)
 
 **LinkedIn**
 

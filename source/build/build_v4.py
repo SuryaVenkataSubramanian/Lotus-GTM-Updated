@@ -542,6 +542,8 @@ LEADS = dict(
 
 
 # ---------------------------------------------------------------- ads (1200 x 628)
+# v8: one headline and one description per banner. No eyebrow, audience tag or CTA text in the image:
+# the platform's own CTA button carries "Join the waitlist".
 def ad(out, a):
     style = a["style"]
     dark = style in ("dark", "grad")
@@ -560,74 +562,78 @@ def ad(out, a):
               '<div class="dots" style="opacity:.8"></div>')
     ink = "#fff" if dark else "#0d0d12"
     sub = "#d7d3e4" if style == "dark" else "#f3e9ff" if style == "grad" else "#55525f"
-    hl = a["h"].replace("|", "<br>")
+    hl = html.escape(a["h"]).replace("|", "<br>")
     if "~" in hl:
-        x, y = hl.split("~")
-        hl = f'{x}<span class="{"grad-t" if style == "dark" else "grad-t-l" if style == "light" else ""}">{y}</span>'
-    if a.get("shot"):
-        visual = (f'<div class="win" style="position:absolute;left:672px;top:120px;width:600px;transform:perspective(1600px) rotateY(-14deg) rotateX(5deg);'
+        x, y = hl.split("~", 1)
+        hl = f'{x}<span class="{"grad-t" if style == "dark" else "grad-t-l" if style == "light" else ""}">{y.replace("~", "")}</span>'
+    shot_ = a.get("shot")
+    if shot_:
+        visual = (f'<div class="win" style="position:absolute;left:690px;top:118px;width:600px;transform:perspective(1600px) rotateY(-14deg) rotateX(5deg);'
                   f'transform-origin:left center"><div class="bar"><i></i><i></i><i></i><b>Document360 &middot; Lotus</b></div>'
-                  f'<img src="{furl(os.path.join(IMG, a["shot"]))}"></div>'
-                  f'<img src="{furl(MASCOT)}" style="position:absolute;left:590px;bottom:-22px;width:170px;filter:drop-shadow(0 20px 30px rgba(115,0,214,.5))">')
+                  f'<img src="{furl(os.path.join(IMG, shot_))}"></div>')
     else:
         visual = (f'<div style="position:absolute;right:70px;top:70px;width:440px;height:440px;border-radius:50%;border:1px solid rgba(255,255,255,.22)"></div>'
                   f'<div style="position:absolute;right:20px;top:20px;width:540px;height:540px;border-radius:50%;border:1px solid rgba(255,255,255,.12)"></div>'
-                  f'<img src="{furl(MASCOT)}" style="position:absolute;right:100px;top:95px;width:380px;filter:drop-shadow(0 40px 60px rgba(40,0,110,.55))">'
-                  f'<div style="position:absolute;right:300px;top:470px">{sync_pill(True, 1.0)}</div>'
-                  f'<div class="chip" style="position:absolute;right:60px;top:92px;padding:11px 18px;background:#fff;color:#0d0d12;font-size:16px;'
-                  f'box-shadow:0 18px 36px -12px rgba(20,0,60,.45)"><b style="width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#7300d6,#f0469a);'
-                  f'color:#fff;display:inline-grid;place-items:center;font-size:12px">&#10003;</b>{html.escape(a.get("chip", "quick-start.md synced"))}</div>')
-    core_c = "#f6ecff" if style == "grad" else "#d9b8ff" if style == "dark" else "#7300d6"
-    btn = ("background:#fff;color:#5b16d6" if style == "grad" else "background:linear-gradient(92deg,#7300d6,#c026d3 60%,#f0469a);color:#fff")
-    tag_bg = "rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff" if dark else "#f3e8ff;border:1px solid #e6d5fb;color:#7300d6"
+                  f'<img src="{furl(MASCOT)}" style="position:absolute;right:100px;top:80px;width:380px;filter:drop-shadow(0 40px 60px rgba(40,0,110,.55))">'
+                  f'<div style="position:absolute;right:120px;top:476px">{sync_pill(True, 1.0)}</div>')
     page = f"""<!doctype html><html><head><meta charset="utf-8">{FONTS}<style>{BASE_CSS}
 .ad{{position:relative;width:1200px;height:628px;overflow:hidden;{bg[0]};color:{ink}}}
-.l{{position:absolute;left:64px;top:52px;height:46px;z-index:5}}
-.tx{{position:absolute;left:64px;top:132px;width:{560 if a.get("shot") else 620}px;z-index:5}}
-.tag{{display:inline-block;padding:8px 15px;border-radius:999px;font-size:14px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;background:{tag_bg}}}
-.core{{display:block;margin-top:18px;font-size:19px;font-weight:600;letter-spacing:-.2px;color:{core_c}}}
-h1{{margin:10px 0 0;font-size:{a.get("size", 50 if a.get("shot") else 58)}px;line-height:1.04;letter-spacing:-2px;font-weight:700}}
-p{{margin:20px 0 0;font-size:23px;line-height:1.4;color:{sub};max-width:540px}}
-.cta{{display:inline-flex;align-items:center;gap:10px;margin-top:30px;padding:17px 30px;border-radius:999px;font-size:21px;font-weight:700;{btn};
-  box-shadow:0 18px 34px -14px rgba(80,0,160,.6)}}
-.beta{{margin-left:16px;font-size:16px;font-weight:600;color:{sub}}}
+.l{{position:absolute;left:64px;top:56px;height:44px;z-index:5}}
+.tx{{position:absolute;left:64px;top:110px;bottom:40px;width:{580 if shot_ else 600}px;z-index:5;display:flex;flex-direction:column;justify-content:center}}
+h1{{margin:0;font-size:{a.get("size", 58)}px;line-height:1.06;letter-spacing:-2px;font-weight:700}}
+p{{margin:26px 0 0;font-size:25px;line-height:1.42;color:{sub};max-width:540px}}
 </style></head><body><div class="ad">{bg[1]}{visual}
 <img class="l" src="{furl(lock)}">
-<div class="tx"><span class="tag">{html.escape(a["tag"])}</span><span class="core">Docs as code. GitHub and Document360, synced both ways.</span><h1>{hl}</h1><p>{html.escape(a["sub"])}</p>
-<span class="cta">Join the waitlist &rarr;</span><span class="beta">Beta &middot; early access</span></div>
+<div class="tx"><h1>{hl}</h1><p>{html.escape(a["sub"])}</p></div>
 </div></body></html>"""
     shot(page, out, 1200, 628, scale=1, name="ad-" + os.path.basename(out)[:-4])
 
 
-T_C = "For GitHub extension customers"
-T_W = "For technical writers and PMs"
+# Existing Document360 customers (many on the one-way GitHub extension). No audience tag in the image.
 ADS_C = [
-    dict(id="c1", style="dark", tag=T_C, h="Your GitHub sync,|~now in both directions", sub="Edits made in Document360 are committed back to your repository.", shot="gitsync_c.jpg",
-         d="Using one-way GitHub sync today? Document360 Lotus commits edits made in Document360 back to GitHub."),
-    dict(id="c2", style="light", tag=T_C, h="Concurrent edits,|~resolved with clarity", sub="Review both versions side by side and keep the right one, or both.", shot="conflicts_c.jpg",
-         d="When an article changes in GitHub and Document360, Lotus shows both versions so you choose."),
-    dict(id="c3", style="grad", tag=T_C, h="End one-way|documentation drift", sub="Updates made in Document360 no longer stop short of your repository.", chip="Edit committed to GitHub",
-         d="One-way sync leaves your repository behind. Document360 Lotus keeps GitHub and Document360 aligned."),
-    dict(id="c4", style="dark", tag=T_C, h="Review, merge|~and publish", sub="Branches and pull requests, managed directly in Document360.", shot="prmenu_c.jpg",
-         d="Branch, open a pull request, then merge and publish, all without leaving Document360."),
-    dict(id="c5", style="light", tag=T_C, h="Set up in minutes,|~not sprints", sub="Your coding agent generates the d360.json configuration from one prompt.", shot="agent_c.jpg",
-         d="No d360.json yet? Your coding agent generates it from a single prompt. Setup takes minutes."),
-    dict(id="c6", style="grad", tag=T_C, h="Early access for|Document360 customers", sub="Start a Document360 Lotus project. Existing projects remain unchanged.", chip="Limited availability", size=50,
-         d="Join the waitlist for early access to Document360 Lotus. Existing customers are invited first."),
+    dict(id="c1", style="dark", h="GitHub and your|knowledge base,|~synced both ways", shot="gitsync_c.jpg",
+         sub="Edits made in Document360 now commit back to your repository, so both always match."),
+    dict(id="c2", style="grad", h="Docs as code,|now in Document360",
+         sub="Keep documentation in GitHub and publish it through the knowledge base your customers already use."),
+    dict(id="c3", style="light", h="Edits in Document360,|~back in GitHub", shot="synced_c.jpg", size=54,
+         sub="Publish in Document360 and the change lands in your repository as a commit."),
+    dict(id="c4", style="dark", h="Developer commits,|~live in your docs", shot="syncing_c.jpg",
+         sub="Every Markdown change pushed to GitHub updates the matching Document360 article."),
+    dict(id="c5", style="grad", h="One source of truth|for every doc",
+         sub="Your repository and your knowledge base stay identical, whichever side the change starts on."),
+    dict(id="c6", style="light", h="No edit lost|~to a sync again", shot="conflicts_c.jpg",
+         sub="When both sides change the same article, compare the versions side by side and choose what to keep."),
+    dict(id="c7", style="dark", h="Your repo becomes|~your knowledge base", shot="connect_c.jpg",
+         sub="Connect a GitHub repository and branch. Folders become categories and Markdown files become articles."),
+    dict(id="c8", style="light", h="Your coding agent|~sets up the sync", shot="agent_c.jpg",
+         sub="One prompt in Claude Code, Cursor or Codex creates the d360.json file that connects your repository."),
+    dict(id="c9", style="grad", h="Stop copying docs|between tools",
+         sub="Two-way sync removes the manual work of keeping GitHub and Document360 aligned."),
+    dict(id="c10", style="dark", h="Docs that ship|~with every release", shot="step1_c.jpg",
+         sub="Documentation changes move with your code, in GitHub and in your Document360 knowledge base."),
 ]
-ADS_W = [
-    dict(id="w1", style="grad", tag=T_W, h="Docs as code,|without Git overhead", sub="Developers work in GitHub. Writers and PMs work in Document360.", chip="Writer edit committed",
-         d="Docs as code without Git skills. Developers stay in GitHub; your team works in Document360."),
-    dict(id="w2", style="light", tag=T_W, h="Contribute without|~a GitHub account", sub="Edit in Document360. Lotus commits every published change to GitHub.", shot="synced_c.jpg",
-         d="Writers and PMs contribute without a GitHub account. Lotus commits every published change to GitHub."),
-    dict(id="w3", style="dark", tag=T_W, h="Developer updates,|~synced automatically", sub="Every commit in GitHub appears in Document360. No manual copying.", shot="syncing_c.jpg",
-         d="No more copying developer changes by hand. Every GitHub commit appears in Document360 automatically."),
-    dict(id="w4", style="light", tag=T_W, h="Publish with|~complete confidence", sub="Review every changed article, with Auto Fix for SEO descriptions, tags and related articles.", shot="merge_c.jpg",
-         d="Review every changed article before publishing, with Auto Fix for SEO descriptions and tags."),
-    dict(id="w5", style="dark", tag=T_W, h="A complete record|~of every change", sub="Commits, pull requests and merges, tracked in one audit log.", shot="audit_c.jpg",
-         d="Every commit, pull request and merge in one audit log, so you always know who changed what."),
-    dict(id="w6", style="grad", tag=T_W, h="One source of truth|for every release", sub="Developers, writers and product managers aligned on the same documentation.", chip="Release notes synced",
-         d="Keep developers, writers and PMs aligned on the same docs for every release, synced both ways."),
+# New leads (trial and demo leads, prospects). No audience tag in the image.
+ADS_L = [
+    dict(id="l1", style="grad", h="Docs as code, with a|knowledge base built in", size=54,
+         sub="Write Markdown in GitHub and publish it as a searchable Document360 knowledge base, synced both ways."),
+    dict(id="l2", style="dark", h="GitHub and your|knowledge base,|~two-way synced", shot="gitsync_c.jpg",
+         sub="Developers commit in GitHub, writers edit in Document360, and both always match."),
+    dict(id="l3", style="light", h="Anyone can edit docs|~that live in GitHub", shot="synced_c.jpg",
+         sub="Writers and product managers update docs in Document360, with no Git or GitHub account needed."),
+    dict(id="l4", style="dark", h="Turn your Markdown|~repo into a|~knowledge base", shot="connect_c.jpg",
+         sub="Connect a GitHub repository and its folders and files become categories and articles."),
+    dict(id="l5", style="grad", h="Keep docs in GitHub.|Give customers a|help center.", size=54,
+         sub="Your Markdown stays in your repository while customers get a fast, searchable knowledge base."),
+    dict(id="l6", style="light", h="Docs that keep pace|~with every release", shot="syncing_c.jpg",
+         sub="Changes made in code or in the editor sync both ways, so documentation never falls behind."),
+    dict(id="l7", style="dark", h="Every doc change,|~credited and|~on record", shot="audit_c.jpg",
+         sub="Edits from GitHub and Document360 are tracked in one audit log, so you always know who changed what."),
+    dict(id="l8", style="light", h="Edit in parallel,|~overwrite nothing", shot="conflicts_c.jpg",
+         sub="If GitHub and Document360 change the same article, you see both versions and choose what to keep."),
+    dict(id="l9", style="dark", h="Docs as code, set up|~by your coding agent", shot="agent_c.jpg",
+         sub="Claude Code, Cursor or Codex writes the d360.json config from one prompt, then sync starts."),
+    dict(id="l10", style="grad", h="One source of truth|for engineering|and docs",
+         sub="Your GitHub repository and your knowledge base stay identical, synced both ways."),
 ]
 
 
@@ -663,7 +669,7 @@ def build_emails():
 
 
 def build_ads():
-    for group, items in (("customers", ADS_C), ("writers-pms", ADS_W)):
+    for group, items in (("customers", ADS_C), ("leads", ADS_L)):
         for a in items:
             out = os.path.join(ADS, group, f"lotus-ad-{a['id']}.png")
             ad(out, a)

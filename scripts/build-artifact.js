@@ -30,8 +30,33 @@ const copy = (rel, transform) => {
 
 fs.rmSync(OUT, { recursive: true, force: true });
 
+// The Product Hunt maker list names real people, so it stays out of the public repo
+// (source/private/ph-makers.json, git-ignored) and is added only to the private artifact.
+const MAKERS = path.join(ROOT, "source", "private", "ph-makers.json");
+function makersTable() {
+  const rows = JSON.parse(fs.readFileSync(MAKERS, "utf8"));
+  const cell = v => String(v).replace(/\|/g, "/");
+  const day = iso => new Date(iso + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+  const head = "| # | Name | Role | Product | Daily rank | Category | LinkedIn | Check |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n";
+  const line = (r, i) => `| ${i + 1} | ${cell(r[0])} | ${cell(r[1])} | [${cell(r[2])}](${r[3]}) | #${r[5]} on ${day(r[4])} | ${cell(r[6])} | [Profile](${r[7]}) | ${cell(r[8])} |`;
+  const dev = rows.slice(0, 36), saas = rows.slice(36);
+  return `Makers listed on each product's Product Hunt page whose launch placed in the daily top 5 between September and mid-December 2026. Competitors and large companies are left out. LinkedIn links come from Y Combinator founder pages, the company's own About or Careers page, or the founder's GitHub profile. Rows with a note in **Check** need a quick look before you send.
+
+### Developer tools (${dev.length})
+
+${head}${dev.map(line).join("\n")}
+
+### SaaS and productivity (${saas.length})
+
+${head}${saas.map((r, i) => line(r, i + dev.length)).join("\n")}
+`;
+}
+const withMakers = s => fs.existsSync(MAKERS)
+  ? s.replace(/<!-- makers:start -->[\s\S]*?<!-- makers:end -->/, () => makersTable())
+  : s;
+
 // Site-root links ("/newsletters/x", cleanUrls) do not resolve inside an artifact.
-copy("index.html", s => s
+copy("index.html", s => withMakers(s)
   .replace(/"link": "\/newsletters\/([a-z0-9-]+)"/g, (_, n) => `"link": "newsletters/${n}.html"`)
   // Artifacts cannot serve .docx files, so the Word download links to GitHub.
   .replace(/"link": "\/downloads\//g, () => `"link": "${REPO_BLOB}downloads/`)

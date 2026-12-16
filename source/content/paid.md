@@ -1,92 +1,132 @@
-## Two premium ad sets, 12 banners
+## Paid social: 20 banners in two sets
 
-**Core message on every banner:** "Docs as code. GitHub and Document360, synced both ways." Each ad pairs one pain point with its outcome: the pain point drives the description, and the headline states the outcome.
+Every banner carries one headline and one description, and nothing else: the Document360 Lotus logo, the headline, the description and a product visual. There is no line above the headline, no audience label and no button text in the image; the platform's own **Join the waitlist** button does that job. Each headline states an outcome in plain words, built on the core message: **docs as code, with GitHub and your knowledge base synced both ways**.
 
-One set is for existing customers on the one-way GitHub extension, the other for the new ICP: technical writers and product managers. Every banner is **1200 × 628 px** (LinkedIn, Facebook and X link ads) in the Lotus waitlist page look, and carries the Document360 Lotus logo, an audience tag, the core message, the headline, the subline and a "Join the waitlist" button. Dark, light and gradient layouts alternate so the team can test them. Every description is under 125 characters.
+All banners are **1200 × 628 px** (LinkedIn, Facebook and X link ads), alternating dark, light and gradient layouts so the team can test them.
 
-**Link for every ad:** https://document360v2.wpengine.com/docs-as-code/ with `utm_source=<platform>&utm_medium=paid_social&utm_campaign=lotus-waitlist&utm_content=<ad id>`, for example `utm_content=c1`.
+**Link for every ad:** https://document360v2.wpengine.com/docs-as-code/ with `utm_source=<platform>&utm_medium=paid_social&utm_campaign=lotus-waitlist&utm_content=<ad id>`, for example `utm_content=c1`. **Platform button:** Join the waitlist (LinkedIn "Join", Facebook "Sign up").
 
-## Set C: existing customers on one-way GitHub sync
+## Set C: existing customers (10 banners)
 
-**Who:** Document360 customers on the GitHub extension, where changes flow one way from GitHub into Document360 (70+ accounts). **Targeting:** LinkedIn Matched Audiences and Facebook Custom Audiences built from the customer list, plus retargeting of portal visitors. **Angle:** the sync they already rely on now runs in both directions. Lotus is a new project type, so the ads invite them to start a Lotus project and never promise to convert existing projects.
+**Who:** Document360 customers, especially teams on the one-way GitHub extension. **Targeting:** LinkedIn Matched Audiences and Facebook Custom Audiences built from the customer list, plus retargeting of portal visitors. **Angle:** the docs they already publish in Document360 can now live in GitHub, synced both ways. Lotus is a new project type, so no banner promises to convert existing projects.
 
-| # | Pain point | Description | Banner headline (outcome) | Banner subline |
-| --- | --- | --- | --- | --- |
-| C1 | Updates made in Document360 never reach the repository | Using one-way GitHub sync today? Document360 Lotus commits edits made in Document360 back to GitHub. | Your GitHub sync, now in both directions | Edits made in Document360 are committed back to your repository. |
-| C2 | The latest edit silently overwrites the other | When an article changes in GitHub and Document360, Lotus shows both versions so you choose. | Concurrent edits, resolved with clarity | Review both versions side by side and keep the right one, or both. |
-| C3 | The repository and the knowledge base drift apart | One-way sync leaves your repository behind. Document360 Lotus keeps GitHub and Document360 aligned. | End one-way documentation drift | Updates made in Document360 no longer stop short of your repository. |
-| C4 | Reviews and publishing spread across separate tools | Branch, open a pull request, then merge and publish, all without leaving Document360. | Review, merge and publish | Branches and pull requests, managed directly in Document360. |
-| C5 | Configuration work delays adoption | No d360.json yet? Your coding agent generates it from a single prompt. Setup takes minutes. | Set up in minutes, not sprints | Your coding agent generates the d360.json configuration from one prompt. |
-| C6 | Concern about disrupting current projects | Join the waitlist for early access to Document360 Lotus. Existing customers are invited first. | Early access for Document360 customers | Start a Document360 Lotus project. Existing projects remain unchanged. |
+| # | Headline (H1) | Description | Layout and visual |
+| --- | --- | --- | --- |
+| C1 | GitHub and your knowledge base, synced both ways | Edits made in Document360 now commit back to your repository, so both always match. | dark · GitHub connected |
+| C2 | Docs as code, now in Document360 | Keep documentation in GitHub and publish it through the knowledge base your customers already use. | grad · Lotus mascot with GitHub ⇄ Document360 |
+| C3 | Edits in Document360, back in GitHub | Publish in Document360 and the change lands in your repository as a commit. | light · Synced article in the editor |
+| C4 | Developer commits, live in your docs | Every Markdown change pushed to GitHub updates the matching Document360 article. | dark · First sync in progress |
+| C5 | One source of truth for every doc | Your repository and your knowledge base stay identical, whichever side the change starts on. | grad · Lotus mascot with GitHub ⇄ Document360 |
+| C6 | No edit lost to a sync again | When both sides change the same article, compare the versions side by side and choose what to keep. | light · Review conflicts |
+| C7 | Your repo becomes your knowledge base | Connect a GitHub repository and branch. Folders become categories and Markdown files become articles. | dark · Connect with GitHub |
+| C8 | Your coding agent sets up the sync | One prompt in Claude Code, Cursor or Codex creates the d360.json file that connects your repository. | light · d360.json prompt for your coding agent |
+| C9 | Stop copying docs between tools | Two-way sync removes the manual work of keeping GitHub and Document360 aligned. | grad · Lotus mascot with GitHub ⇄ Document360 |
+| C10 | Docs that ship with every release | Documentation changes move with your code, in GitHub and in your Document360 knowledge base. | dark · Choose Lotus |
 
-**C1: Your GitHub sync, now in both directions**
+**C1: GitHub and your knowledge base, synced both ways**
 
-![C1: Your GitHub sync, now in both directions / Edits made in Document360 are committed back to your repository.](img:adc1)
+![C1: GitHub and your knowledge base, synced both ways / Edits made in Document360 now commit back to your repository, so both always match.](img:adc1)
 
-**C2: Concurrent edits, resolved with clarity**
+**C2: Docs as code, now in Document360**
 
-![C2: Concurrent edits, resolved with clarity / Review both versions side by side and keep the right one, or both.](img:adc2)
+![C2: Docs as code, now in Document360 / Keep documentation in GitHub and publish it through the knowledge base your customers already use.](img:adc2)
 
-**C3: End one-way documentation drift**
+**C3: Edits in Document360, back in GitHub**
 
-![C3: End one-way documentation drift / Updates made in Document360 no longer stop short of your repository.](img:adc3)
+![C3: Edits in Document360, back in GitHub / Publish in Document360 and the change lands in your repository as a commit.](img:adc3)
 
-**C4: Review, merge and publish**
+**C4: Developer commits, live in your docs**
 
-![C4: Review, merge and publish / Branches and pull requests, managed directly in Document360.](img:adc4)
+![C4: Developer commits, live in your docs / Every Markdown change pushed to GitHub updates the matching Document360 article.](img:adc4)
 
-**C5: Set up in minutes, not sprints**
+**C5: One source of truth for every doc**
 
-![C5: Set up in minutes, not sprints / Your coding agent generates the d360.json configuration from one prompt.](img:adc5)
+![C5: One source of truth for every doc / Your repository and your knowledge base stay identical, whichever side the change starts on.](img:adc5)
 
-**C6: Early access for Document360 customers**
+**C6: No edit lost to a sync again**
 
-![C6: Early access for Document360 customers / Start a Document360 Lotus project. Existing projects remain unchanged.](img:adc6)
+![C6: No edit lost to a sync again / When both sides change the same article, compare the versions side by side and choose what to keep.](img:adc6)
 
-PNG files: `assets/ads/customers/lotus-ad-c1.png` to `lotus-ad-c6.png`.
+**C7: Your repo becomes your knowledge base**
 
-## Set W: technical writers and product managers
+![C7: Your repo becomes your knowledge base / Connect a GitHub repository and branch. Folders become categories and Markdown files become articles.](img:adc7)
 
-**Who:** technical writers, documentation managers, content designers and product managers at software companies whose developers keep docs in GitHub. **Targeting:** LinkedIn job titles (Technical Writer, Documentation Manager, Content Designer, Product Manager), skills (Markdown, API documentation, docs as code) and company size 50 to 1,000; X interests in technical writing and developer documentation. **Angle:** the benefits of docs as code, without the Git overhead.
+**C8: Your coding agent sets up the sync**
 
-| # | Pain point | Description | Banner headline (outcome) | Banner subline |
-| --- | --- | --- | --- | --- |
-| W1 | Docs as code usually requires Git skills | Docs as code without Git skills. Developers stay in GitHub; your team works in Document360. | Docs as code, without Git overhead | Developers work in GitHub. Writers and PMs work in Document360. |
-| W2 | Writers depend on developers to update docs | Writers and PMs contribute without a GitHub account. Lotus commits every published change to GitHub. | Contribute without a GitHub account | Edit in Document360. Lotus commits every published change to GitHub. |
-| W3 | Developer changes are copied across by hand | No more copying developer changes by hand. Every GitHub commit appears in Document360 automatically. | Developer updates, synced automatically | Every commit in GitHub appears in Document360. No manual copying. |
-| W4 | Publishing without a clear view of what changed | Review every changed article before publishing, with Auto Fix for SEO descriptions and tags. | Publish with complete confidence | Review every changed article, with Auto Fix for SEO descriptions, tags and related articles. |
-| W5 | No reliable record of who changed what | Every commit, pull request and merge in one audit log, so you always know who changed what. | A complete record of every change | Commits, pull requests and merges, tracked in one audit log. |
-| W6 | Release documentation that never quite matches the product | Keep developers, writers and PMs aligned on the same docs for every release, synced both ways. | One source of truth for every release | Developers, writers and product managers aligned on the same documentation. |
+![C8: Your coding agent sets up the sync / One prompt in Claude Code, Cursor or Codex creates the d360.json file that connects your repository.](img:adc8)
 
-**W1: Docs as code, without Git overhead**
+**C9: Stop copying docs between tools**
 
-![W1: Docs as code, without Git overhead / Developers work in GitHub. Writers and PMs work in Document360.](img:adw1)
+![C9: Stop copying docs between tools / Two-way sync removes the manual work of keeping GitHub and Document360 aligned.](img:adc9)
 
-**W2: Contribute without a GitHub account**
+**C10: Docs that ship with every release**
 
-![W2: Contribute without a GitHub account / Edit in Document360. Lotus commits every published change to GitHub.](img:adw2)
+![C10: Docs that ship with every release / Documentation changes move with your code, in GitHub and in your Document360 knowledge base.](img:adc10)
 
-**W3: Developer updates, synced automatically**
+PNG files: `assets/ads/customers/lotus-ad-c1.png` to `lotus-ad-c10.png`.
 
-![W3: Developer updates, synced automatically / Every commit in GitHub appears in Document360. No manual copying.](img:adw3)
+## Set L: new leads (10 banners)
 
-**W4: Publish with complete confidence**
+**Who:** free trial and demo request leads, and new prospects at software companies whose developers keep docs in GitHub. **Targeting:** LinkedIn Matched Audiences from the trial and demo lists; LinkedIn job titles (Technical Writer, Documentation Manager, Product Manager, Engineering Manager), skills (Markdown, API documentation, docs as code), company size 50 to 1,000; X interests in developer documentation. **Angle:** docs as code without giving up a real knowledge base.
 
-![W4: Publish with complete confidence / Review every changed article, with Auto Fix for SEO descriptions, tags and related articles.](img:adw4)
+| # | Headline (H1) | Description | Layout and visual |
+| --- | --- | --- | --- |
+| L1 | Docs as code, with a knowledge base built in | Write Markdown in GitHub and publish it as a searchable Document360 knowledge base, synced both ways. | grad · Lotus mascot with GitHub ⇄ Document360 |
+| L2 | GitHub and your knowledge base, two-way synced | Developers commit in GitHub, writers edit in Document360, and both always match. | dark · GitHub connected |
+| L3 | Anyone can edit docs that live in GitHub | Writers and product managers update docs in Document360, with no Git or GitHub account needed. | light · Synced article in the editor |
+| L4 | Turn your Markdown repo into a knowledge base | Connect a GitHub repository and its folders and files become categories and articles. | dark · Connect with GitHub |
+| L5 | Keep docs in GitHub. Give customers a help center. | Your Markdown stays in your repository while customers get a fast, searchable knowledge base. | grad · Lotus mascot with GitHub ⇄ Document360 |
+| L6 | Docs that keep pace with every release | Changes made in code or in the editor sync both ways, so documentation never falls behind. | light · First sync in progress |
+| L7 | Every doc change, credited and on record | Edits from GitHub and Document360 are tracked in one audit log, so you always know who changed what. | dark · Audit log |
+| L8 | Edit in parallel, overwrite nothing | If GitHub and Document360 change the same article, you see both versions and choose what to keep. | light · Review conflicts |
+| L9 | Docs as code, set up by your coding agent | Claude Code, Cursor or Codex writes the d360.json config from one prompt, then sync starts. | dark · d360.json prompt for your coding agent |
+| L10 | One source of truth for engineering and docs | Your GitHub repository and your knowledge base stay identical, synced both ways. | grad · Lotus mascot with GitHub ⇄ Document360 |
 
-**W5: A complete record of every change**
+**L1: Docs as code, with a knowledge base built in**
 
-![W5: A complete record of every change / Commits, pull requests and merges, tracked in one audit log.](img:adw5)
+![L1: Docs as code, with a knowledge base built in / Write Markdown in GitHub and publish it as a searchable Document360 knowledge base, synced both ways.](img:adl1)
 
-**W6: One source of truth for every release**
+**L2: GitHub and your knowledge base, two-way synced**
 
-![W6: One source of truth for every release / Developers, writers and product managers aligned on the same documentation.](img:adw6)
+![L2: GitHub and your knowledge base, two-way synced / Developers commit in GitHub, writers edit in Document360, and both always match.](img:adl2)
 
-PNG files: `assets/ads/writers-pms/lotus-ad-w1.png` to `lotus-ad-w6.png`.
+**L3: Anyone can edit docs that live in GitHub**
+
+![L3: Anyone can edit docs that live in GitHub / Writers and product managers update docs in Document360, with no Git or GitHub account needed.](img:adl3)
+
+**L4: Turn your Markdown repo into a knowledge base**
+
+![L4: Turn your Markdown repo into a knowledge base / Connect a GitHub repository and its folders and files become categories and articles.](img:adl4)
+
+**L5: Keep docs in GitHub. Give customers a help center.**
+
+![L5: Keep docs in GitHub. Give customers a help center. / Your Markdown stays in your repository while customers get a fast, searchable knowledge base.](img:adl5)
+
+**L6: Docs that keep pace with every release**
+
+![L6: Docs that keep pace with every release / Changes made in code or in the editor sync both ways, so documentation never falls behind.](img:adl6)
+
+**L7: Every doc change, credited and on record**
+
+![L7: Every doc change, credited and on record / Edits from GitHub and Document360 are tracked in one audit log, so you always know who changed what.](img:adl7)
+
+**L8: Edit in parallel, overwrite nothing**
+
+![L8: Edit in parallel, overwrite nothing / If GitHub and Document360 change the same article, you see both versions and choose what to keep.](img:adl8)
+
+**L9: Docs as code, set up by your coding agent**
+
+![L9: Docs as code, set up by your coding agent / Claude Code, Cursor or Codex writes the d360.json config from one prompt, then sync starts.](img:adl9)
+
+**L10: One source of truth for engineering and docs**
+
+![L10: One source of truth for engineering and docs / Your GitHub repository and your knowledge base stay identical, synced both ways.](img:adl10)
+
+PNG files: `assets/ads/leads/lotus-ad-l1.png` to `lotus-ad-l10.png`.
 
 ## How to run them
 
-- Keep the two sets in separate campaigns so customer and new-ICP results don't mix.
-- Start Set C with C1, C3 and C6, and Set W with W1, W2 and W3. Add the rest in week two.
-- **LinkedIn:** both sets. **Facebook:** Set C retargeting, plus W1, W3 and W6. **X:** C4, C5, W1 and W3.
+- Start each set with four banners: C1, C3, C6 and C9; L1, L2, L3 and L8. Add the rest in week two.
+- **LinkedIn:** both sets. **Facebook:** Set C retargeting, plus L1, L2 and L10. **X:** C1, C8, L2 and L9.
 - After a week, move budget to the lowest cost per waitlist signup in each set.
+- Use the headline as the ad headline field too, and keep the intro text to one sentence: the description.
