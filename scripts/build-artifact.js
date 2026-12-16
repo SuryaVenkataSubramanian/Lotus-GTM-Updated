@@ -77,6 +77,27 @@ for (const f of fs.readdirSync(path.join(ROOT, "newsletters"))) {
 copy("assets/brand/document360-lotus-lockup.png");
 copy("assets/brand/lotus-mascot-512.png");
 
+// Sharing outside the organization needs every file to pass a review, which fails on pages that
+// carry their images as data: URIs inside a large HTML file. Move each embedded JPEG/PNG into a file
+// of its own beside the page (img/<hash>.jpg|png) and point the page at it by relative path.
+function externalizeImages(rel) {
+  const crypto = require("crypto");
+  const file = path.join(OUT, rel), dir = path.join(path.dirname(file), "img");
+  let n = 0;
+  const html = fs.readFileSync(file, "utf8").replace(/data:image\/(jpeg|png);base64,([A-Za-z0-9+\/=]+)/g, (_, type, b64) => {
+    const buf = Buffer.from(b64, "base64");
+    const name = crypto.createHash("sha1").update(buf).digest("hex").slice(0, 16) + (type === "png" ? ".png" : ".jpg");
+    fs.mkdirSync(dir, { recursive: true });
+    if (!fs.existsSync(path.join(dir, name))) { fs.writeFileSync(path.join(dir, name), buf); n++; }
+    return "img/" + name;
+  });
+  if (/data:(image|video|audio|font)\//.test(html)) throw new Error(rel + ": embedded media left after externalizing");
+  fs.writeFileSync(file, html);
+  console.log(rel + ": " + n + " images moved to " + path.relative(OUT, dir));
+}
+externalizeImages("index.html");
+externalizeImages(path.join("landing", "index.html"));
+
 const left = [];
 (function walk(d) {
   for (const f of fs.readdirSync(d)) {
