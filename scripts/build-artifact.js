@@ -37,10 +37,10 @@ function makersTable() {
   const rows = JSON.parse(fs.readFileSync(MAKERS, "utf8"));
   const cell = v => String(v).replace(/\|/g, "/");
   const day = iso => new Date(iso + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
-  const head = "| # | Name | Role | Product | Daily rank | Category | LinkedIn | Check |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n";
+  const head = "| # | Name | Role | Product | Daily rank | What it does | LinkedIn | Check |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n";
   const line = (r, i) => `| ${i + 1} | ${cell(r[0])} | ${cell(r[1])} | [${cell(r[2])}](${r[3]}) | #${r[5]} on ${day(r[4])} | ${cell(r[6])} | [Profile](${r[7]}) | ${cell(r[8])} |`;
   const dev = rows.slice(0, 36), saas = rows.slice(36);
-  return `Makers listed on each product's Product Hunt page whose launch placed in the daily top 5 between September and mid-December 2026. Competitors and large companies are left out. LinkedIn links come from Y Combinator founder pages, the company's own About or Careers page, or the founder's GitHub profile. Rows with a note in **Check** need a quick look before you send.
+  return `Makers listed on each product's Product Hunt page whose launch placed in the daily top 5 between September and mid-December 2026. Each product was checked on its own site on 16 December 2026: none is a knowledge base, documentation, help center or wiki tool, and none competes with Document360. Large companies are left out. LinkedIn links come from Y Combinator founder pages, the company's own About or Careers page, or the founder's GitHub profile. Rows with a note in **Check** need a quick look before you send.
 
 ### Developer tools (${dev.length})
 
